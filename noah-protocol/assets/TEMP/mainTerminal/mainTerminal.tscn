@@ -671,13 +671,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_b4jns")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(0.685, 0.5, 0.385)
+
 [node name="MainTerminal" type="Node3D" unique_id=105346542]
 script = ExtResource("1_120gq")
 interactButton = "[ E ]"
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1364369481]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 1.3813629, 0.6263694)
-visible = false
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=869616436]
 size = Vector2i(800, 600)
@@ -701,6 +700,9 @@ visible = false
 material = SubResource("ShaderMaterial_78ch1")
 mesh = SubResource("QuadMesh_8mdtc")
 
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1364369481]
+transform = Transform3D(0.93730694, 0, 0.348505, 0, 1, 0, -0.348505, 0, 0.93730694, -0.5138808, 1.475, 0.18268326)
+
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=843626936]
 collision_mask = 0
 
@@ -709,8 +711,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="newEmailIndicator" type="MeshInstance3D" parent="." unique_id=851817000]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.375, 1.5172142, 0.0361756)
-visible = false
+transform = Transform3D(0.91212785, 0, 0.4099058, 0, 1, 0, -0.4099058, 0, 0.91212785, -0.33303022, 1.7395756, -0.1736431)
 mesh = SubResource("BoxMesh_yf5fn")
 surface_material_override/0 = ExtResource("6_vtjgt")
 
@@ -818,3 +819,11 @@ mesh = SubResource("ArrayMesh_05xj0")
 [node name="monitorMesh" type="MeshInstance3D" parent="Meshes" unique_id=662761749]
 transform = Transform3D(0.93730694, 0, 0.348505, 0, 1, 0, -0.348505, 0, 0.93730694, -0.5595521, 1.2, -0.22709003)
 mesh = SubResource("ArrayMesh_vtjgt")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=269964669]
+collision_layer = 128
+collision_mask = 128
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1198971653]
+transform = Transform3D(0.93730694, 0, 0.348505, 0, 1, 0, -0.348505, 0, 0.93730694, -0.5595521, 1.4300001, -0.22709003)
+shape = SubResource("BoxShape3D_yf5fn")

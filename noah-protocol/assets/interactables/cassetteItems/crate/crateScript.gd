@@ -96,6 +96,20 @@ func getTotalPoints():
 			"corrupted": total +=  -5
 	return total
 
+func checkCrate():
+	for i in range(cassettesSlots.size()):
+		var cardSlot = cassettesSlots[i]
+		if cardSlot.slottedItem == null:
+			return
+		var status = cardData[i].status
+		match status:
+			"loaded": 
+				return false
+			"processing":
+				return false
+	
+	return true
+
 func interact(_body):
 	if placed and !slot.interactable:
 		return

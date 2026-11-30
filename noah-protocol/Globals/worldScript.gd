@@ -10,7 +10,7 @@ class_name WorldScript
 
 # Onready var
 
-@onready var player = $player
+@onready var player = $room/player
 
 #Spawnables
 @onready var palletScene = preload("res://assets/TEMP/pallet/pallet.tscn")
@@ -42,19 +42,21 @@ var duckCheck = true
 func _onready():
 	player.worldRoot = self
 	
+	
+	Globals.devMode = devMode
+	
 	if devMode:
 		saveDirectory = "My Games/Dead Frequency/NOAHProtocol/Dev/"
 		saveFile = "devSave1"
 
 func _process(_delta: float) -> void:
-	return
 	
 	checkEmail()
 	
 	if Globals.unlockArray[8] == 1:
-		$room/pingMachine.global_position = Vector3(-1,0,4.5)
+		$room/breakoutMachine.global_position = Vector3(-1,0,4.5)
 	else:
-		$room/pingMachine.global_position = Vector3(-1,-10,4.5)
+		$room/breakoutMachine.global_position = Vector3(-1,-10,4.5)
 	
 	if duckCheck:
 		checkDucks()

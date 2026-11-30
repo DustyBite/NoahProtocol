@@ -22,8 +22,12 @@ script = ExtResource("1_2xp5v")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
 script = ExtResource("1_uh7e4")
 
+[node name="pickupSpot" type="Marker3D" parent="." unique_id=917816310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.7)
+
 [node name="unprocessedPallet" parent="." unique_id=1051238000 instance=ExtResource("2_0ucdb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+type = "palletNull"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=243480122]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)

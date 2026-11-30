@@ -1,63 +1,107 @@
 id: process_1
 name: PROCESS UPGRADE I
 cost: 100
-max: 1
+max: 10
 effect: spawnUpgrade
-type: processUpgrade
-value: 2
+type: processingRack
+value: tier1
 ---
 Gives you a card that you can use to upgrade the processing speed to be double the speed
 ===
+id: process_2
+name: PROCESS UPGRADE II
+cost: 500
+max: 10
+effect: spawnUpgrade
+type: processingRack
+value: tier2
+---
+Gives you a card that you can use to upgrade the processing speed to be triple the speed
+===
+id: process_3
+name: PROCESS UPGRADE III
+cost: 1000
+max: 10
+effect: spawnUpgrade
+type: processingRack
+value: tier3
+---
+Gives you a card that you can use to upgrade the processing speed with a multiplayer
+===
+
 id: upload_1
 name: UPLOAD UPGRADE I
 cost: 100
-max: 1
+max: 10
 effect: spawnUpgrade
-type: uploadUpgrade
-value: 2
+type: uploadingRack
+value: tier1
 ---
-Gives you a card that you can use to upgrade the upload speed to be double the speed
-===
-id: wipe_1
-name: WIPE UPGRADE I
-cost: 100
-max: 1
-effect: spawnUpgrade
-type: wipeUpgrade
-value: 2
----
-Gives you a card that you can use to upgrade the wiping speed to be double the speed
-===
-id: process_2
-name: PROCESS UPGRADE II
-cost: 1000
-max: 1
-effect: spawnUpgrade
-type: processUpgrade
-value: 4
----
-Gives you a card that you can use to upgrade the processing speed to be four times the speed
+Gives you a card that you can use to upgrade the uploading speed to be double the speed
 ===
 id: upload_2
 name: UPLOAD UPGRADE II
-cost: 1000
-max: 1
+cost: 500
+max: 10
 effect: spawnUpgrade
-type: uploadUpgrade
-value: 4
+type: uploadingRack
+value: tier2
 ---
-Gives you a card that you can use to upgrade the uploading speed to be four times the speed
+Gives you a card that you can use to upgrade the uploading speed to be triple the speed
+===
+id: upload_3
+name: UPLOAD UPGRADE III
+cost: 1000
+max: 10
+effect: spawnUpgrade
+type: uploadingRack
+value: tier3
+---
+Gives you a card that you can use to upgrade the uploading speed with a multiplayer
+===
+
+id: wipe_1
+name: WIPE UPGRADE I
+cost: 100
+max: 10
+effect: spawnUpgrade
+type: wipingRack
+value: tier1
+---
+Gives you a card that you can use to upgrade the wiping speed to be double the speed
 ===
 id: wipe_2
 name: WIPE UPGRADE II
-cost: 1000
-max: 1
+cost: 500
+max: 10
 effect: spawnUpgrade
-type: wipeUpgrade
-value: 4
+type: wipingRack
+value: tier2
 ---
-Gives you a card that you can use to upgrade the wiping speed to be four times the speed
+Gives you a card that you can use to upgrade the wiping speed to be triple the speed
 ===
+id: wipe_3
+name: WIPE UPGRADE III
+cost: 1000
+max: 10
+effect: spawnUpgrade
+type: wipingRack
+value: tier3
+---
+Gives you a card that you can use to upgrade the wiping speed with a multiplayer
+===
+
+id: automation
+name: AUTOMATION UPGRADE
+cost: 5000
+max: 2
+effect: spawnUpgrade
+type: automationRack
+value: tier1
+---
+Gives you a card that you can use to upgrade the wiping speed to be double the speed
+===
+
 id: food_1
 name: TIER 2 CONSUMABLES
 cost: 500

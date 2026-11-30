@@ -6,6 +6,8 @@ extends Node
 
 # Onready vars
 
+@onready var pickupSpot := $pickupSpot
+
 @onready var palletPosMarker := $unpackSlotMarker
 @onready var unprocessedPallet := $unprocessedPallet
 @onready var processedSlots := $processedSlots

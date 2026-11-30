@@ -38,6 +38,7 @@ func deliverPallet():
 		var pos = marker.global_position
 		get_tree().current_scene.add_child.call_deferred(pall)
 		pall.set_deferred("global_position", pos)
+		pall.location = "container"
 	
 	await get_tree().create_timer(1.5).timeout
 	door.open = true

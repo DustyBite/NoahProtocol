@@ -5,6 +5,7 @@ class_name palletObj
 
 @export var cratesPerLevel: int = 3
 @export var spawnOnReady: bool = false
+@export var location: String = ""
 
 # Onready vars
 
@@ -80,3 +81,14 @@ func getSlots():
 		if spawnOnReady: 
 			if crateSlot.has_method("loadItem"):
 				crateSlot.loadItem(crate,null)
+
+func checkPallet():
+	for crateSlot in crateSlots:
+		var crat = crateSlot.slottedItem
+		if crat == null:
+			return false
+		elif crat != null:
+			if !crat.checkCrate():
+				return false
+	
+	return true

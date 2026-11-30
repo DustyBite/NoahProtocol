@@ -59,3 +59,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.275, 1.35, 0.26)
 
 [node name="slot9" parent="crateSlots" unique_id=882709413 instance=ExtResource("3_rmd4y")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1.35, -0.42)
+
+[node name="slot10" parent="crateSlots" unique_id=1246040089 instance=ExtResource("3_rmd4y")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.27500004, 1.85, -0.26)
+
+[node name="slot11" parent="crateSlots" unique_id=308274782 instance=ExtResource("3_rmd4y")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27499998, 1.85, -0.26)
+
+[node name="slot12" parent="crateSlots" unique_id=2101295539 instance=ExtResource("3_rmd4y")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 1.85, 0.42)

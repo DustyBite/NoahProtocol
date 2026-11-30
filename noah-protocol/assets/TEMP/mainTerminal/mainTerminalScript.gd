@@ -53,8 +53,8 @@ func spawnUpgrade(cardScene, type, modifier):
 	var spawnPos = deliverySpawner.global_position
 	spawnPos.y += 1
 	
-	card.type = type
-	card.speedModifer = modifier
+	card.slotType = type
+	card.tier = modifier
 	
 	worldRoot.add_child(card)
 	

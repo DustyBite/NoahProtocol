@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://s52n04wa4b2s" path="res://assets/TEMP/piecesTemp/deliveryRooms/container/containerScript.gd" id="1_s003e"]
 [ext_resource type="Material" uid="uid://b7jy5p2q5f35p" path="res://DevAssets/Materials/OldPallet/DTPO_Mat_DarkGrey.tres" id="3_e64vl"]
 [ext_resource type="Material" uid="uid://pvedlhfunyar" path="res://DevAssets/Materials/PalletOne/DM_White.tres" id="3_s003e"]
+[ext_resource type="Script" uid="uid://bavb4od4b323l" path="res://assets/bots/chargers/storageSlotScript.gd" id="5_e64vl"]
 [ext_resource type="Script" uid="uid://spv4y7vs181s" path="res://assets/TEMP/piecesTemp/deliveryRooms/container/contDoorTEMP.gd" id="5_s003e"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_7a7up"]
@@ -90,33 +91,43 @@ mesh = SubResource("BoxMesh_nlwy6")
 
 [node name="Marker3D" type="Marker3D" parent="markers" unique_id=620179875]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.16, -3.25)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D2" type="Marker3D" parent="markers" unique_id=2085053419]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.16, -3.25)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D3" type="Marker3D" parent="markers" unique_id=306984592]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.16, -1.75)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D4" type="Marker3D" parent="markers" unique_id=569287160]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.16, -1.75)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D5" type="Marker3D" parent="markers" unique_id=1140203918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.16, -0.25)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D6" type="Marker3D" parent="markers" unique_id=744909126]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.16, -0.25)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D7" type="Marker3D" parent="markers" unique_id=1058233013]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.16, 1.25)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D8" type="Marker3D" parent="markers" unique_id=1632551335]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.16, 1.25)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D9" type="Marker3D" parent="markers" unique_id=530831256]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.75, 0.16, 2.75)
+script = ExtResource("5_e64vl")
 
 [node name="Marker3D10" type="Marker3D" parent="markers" unique_id=57054933]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75, 0.16, 2.75)
+script = ExtResource("5_e64vl")
 
 [node name="door" type="Node3D" parent="." unique_id=7183506]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.5)

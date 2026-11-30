@@ -5,7 +5,7 @@ extends ListTab
 @onready var descLabel: RichTextLabel = $VBoxContainer/RichTextLabel
 
 var mainTerminal: Node
-@onready var upgradeCard = preload("res://assets/interactables/cassetteItems/upgradeCartridge.tscn")
+@onready var upgradeCard = preload("res://assets/interactables/expansionRacks/rack.tscn")
 
 func _ready() -> void:
 	Globals.upgradesChanged.connect(refreshList)
@@ -56,7 +56,7 @@ func buy() -> void:
 func applyEffect(u: Dictionary) -> void:
 	match u.get("effect", "none"):
 		"spawnUpgrade":
-			mainTerminal.spawnUpgrade(upgradeCard, u.type, int(u.value))
+			mainTerminal.spawnUpgrade(upgradeCard, String(u.type), String(u.value))
 		"flag":
 			Globals.set(u.flag, true)
 		"none":

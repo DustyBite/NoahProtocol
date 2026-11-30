@@ -1,6 +1,11 @@
 extends Node
 
+# Export vars
+
+@export var devOverride: float = 1.0
+
 # Onready vars
+
 
 @onready var cardSlotA := $processingSlots/processingSlotA
 #@onready var cardSlotB := $processingSlots/processingSlotB
@@ -41,6 +46,9 @@ var processing: bool = false
 var checkInterval := 2.0  # seconds between checks
 var checkTimer := 0.0
 
+var crateSlotsFull: bool = false
+var processedCrate: bool = false
+
 func _ready() -> void:
 	currentTxt = defaultTxt
 
@@ -50,13 +58,17 @@ func _process(delta: float) -> void:
 	automation(delta)
 
 func automation(delta):
-	if processing:
-		return
 
 	checkTimer += delta
 	if checkTimer < checkInterval:
 		return
 	checkTimer = 0.0
+	
+	#print(self, "| Crate Processed: ", processedCrate)
+	#print(self, "| CrateSlotFull: ", crateSlotsFull)
+	
+	if processing:
+		return
 
 	if crateProcessor.automating:
 		for i in range(crateProcessor.crateSlots.size() - 1, -1, -1):
@@ -68,6 +80,7 @@ func automation(delta):
 					automateCrate(crate)
 				elif crate.lidOpen:
 					crate.closeLid()
+					
 				break
 
 func firstValidSlot(crate):
@@ -89,6 +102,7 @@ func automateCrate(crate):
 		checkSlots(cardSlotA, cardA)
 	if crate.lidOpen:
 		crate.closeLid()
+		processedCrate = true
 
 func moveCard(card, targetSlot):
 	var oldSlot = card.slot
@@ -97,9 +111,9 @@ func moveCard(card, targetSlot):
 	targetSlot.slotItem(card)
 
 func checkUpgrades():
-	processSpeed = processRack.checkSlots()
-	uploadSpeed = uploadRack.checkSlots()
-	wipeSpeed = wipeRack.checkSlots()
+	processSpeed = processRack.checkSlots() * devOverride
+	uploadSpeed = uploadRack.checkSlots() * devOverride
+	wipeSpeed = wipeRack.checkSlots() * devOverride
 
 func checkSlots(slot, card):
 	if processing:

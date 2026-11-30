@@ -15,6 +15,9 @@ font_size = 48
 [sub_resource type="LabelSettings" id="LabelSettings_qny6f"]
 font_size = 24
 
+[sub_resource type="LabelSettings" id="LabelSettings_nwijh"]
+font_size = 24
+
 [sub_resource type="LabelSettings" id="LabelSettings_ogi73"]
 font_size = 24
 
@@ -33,7 +36,6 @@ board_size = 32
 [node name="Board" type="Node2D" parent="." unique_id=714112559]
 
 [node name="ScreenBorder" type="ColorRect" parent="Board" unique_id=1172870298]
-visible = false
 offset_left = -300.0
 offset_top = -400.0
 offset_right = 300.0
@@ -41,10 +43,10 @@ offset_bottom = 400.0
 color = Color(0.53333336, 0.53333336, 0.53333336, 1)
 
 [node name="Background" type="ColorRect" parent="Board" unique_id=1877527531]
-offset_left = -300.0
-offset_top = -400.0
-offset_right = 300.0
-offset_bottom = 400.0
+offset_left = -268.0
+offset_top = -368.0
+offset_right = 268.0
+offset_bottom = 368.0
 color = Color(0, 0, 0, 1)
 
 [node name="GameBorder" type="ColorRect" parent="Board" unique_id=2095640420]
@@ -74,6 +76,7 @@ vertical_alignment = 1
 position = Vector2(-248, -232)
 start_length = 2
 start_pos = Vector2(5, 12)
+move_delay = 0.2
 board = NodePath("..")
 
 [node name="Fruits" type="Node2D" parent="." unique_id=52824738]
@@ -115,6 +118,17 @@ offset_bottom = 419.0
 text = "Press E
 to play again"
 label_settings = SubResource("LabelSettings_qny6f")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitGame" type="Label" parent="GameOverScreen" unique_id=1833802282]
+offset_left = 154.0
+offset_top = 461.0
+offset_right = 382.0
+offset_bottom = 512.0
+text = "Press Esc
+to quit game"
+label_settings = SubResource("LabelSettings_nwijh")
 horizontal_alignment = 1
 vertical_alignment = 1
 

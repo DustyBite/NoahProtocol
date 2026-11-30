@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://u61spo1oh655"]
 
+[ext_resource type="Script" uid="uid://bgnbl47a05wp6" path="res://Globals/worldScript.gd" id="1_l1e8k"]
 [ext_resource type="Material" uid="uid://b7jy5p2q5f35p" path="res://DevAssets/Materials/OldPallet/DTPO_Mat_DarkGrey.tres" id="1_y7uwa"]
 [ext_resource type="Material" uid="uid://crrwcv7gwxlpf" path="res://DevAssets/Materials/OldPallet/DTPO_Mat_LightGrey.tres" id="2_xo4j7"]
 [ext_resource type="PackedScene" uid="uid://cw5n36b3i2pbg" path="res://assets/player/player.tscn" id="3_br6vu"]
@@ -15,6 +16,16 @@
 [ext_resource type="PackedScene" uid="uid://cfr6037dw38lg" path="res://assets/bots/palletbot/palletBot.tscn" id="14_r2etf"]
 [ext_resource type="PackedScene" uid="uid://hcfdh453gt1c" path="res://assets/mainMonitor/mainMonitor.tscn" id="15_l1e8k"]
 [ext_resource type="PackedScene" uid="uid://bfeec5u1qryt6" path="res://assets/TEMP/doors/door.tscn" id="15_mmg3v"]
+[ext_resource type="PackedScene" uid="uid://boj12aj5kcwk5" path="res://assets/interactables/vendingMachines/vendingMachine.tscn" id="17_pm0y7"]
+[ext_resource type="PackedScene" uid="uid://dbcutms64howc" path="res://assets/interactables/consumables/eDrink.tscn" id="18_aahcg"]
+[ext_resource type="PackedScene" uid="uid://bni75vkdf1c86" path="res://assets/interactables/consumables/packFood.tscn" id="19_v82u7"]
+[ext_resource type="PackedScene" uid="uid://c2ehxgywv6fp1" path="res://assets/TEMP/trashCan/trashCan.tscn" id="20_wpvjb"]
+[ext_resource type="PackedScene" uid="uid://c0x6xtnr1kbt4" path="res://assets/TEMP/bed/bed.tscn" id="21_65675"]
+[ext_resource type="PackedScene" uid="uid://4p2fvjs4q43o" path="res://assets/TEMP/mainTerminal/mainTerminal.tscn" id="22_7q6jk"]
+[ext_resource type="PackedScene" uid="uid://bgfk47tea34py" path="res://assets/TEMP/ArcadeMachines/arcadeMachine.tscn" id="23_k7r6m"]
+[ext_resource type="PackedScene" uid="uid://yibrb3daljc5" path="res://assets/TEMP/ArcadeMachines/Games/Breakout/Scenes/board.tscn" id="24_pm0y7"]
+[ext_resource type="PackedScene" uid="uid://ddn2vmru6xuh8" path="res://assets/TEMP/ArcadeMachines/Games/Snake/Scenes/board.tscn" id="25_egknf"]
+[ext_resource type="PackedScene" uid="uid://c16j83dp2ptx0" path="res://assets/TEMP/ducks/duck.tscn" id="26_6xcxq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 size = Vector3(15, 0.1, 15)
@@ -69,6 +80,7 @@ sdfgi_use_occlusion = true
 sdfgi_read_sky_light = false
 
 [node name="root" type="Node3D" unique_id=503166850]
+script = ExtResource("1_l1e8k")
 
 [node name="room" type="Node3D" parent="." unique_id=1319655574]
 
@@ -236,6 +248,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 0, -2)
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.45, 0, 2)
 
 [node name="player" parent="room" unique_id=1774373292 node_paths=PackedStringArray("worldRoot") instance=ExtResource("3_br6vu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3907766, 0, -0.14383745)
 worldRoot = NodePath("../..")
 devMode = true
 
@@ -246,29 +259,31 @@ chargerObj = NodePath("../crateChargerUnit")
 
 [node name="palletBot" parent="room" unique_id=1930124409 node_paths=PackedStringArray("pathManager", "chargerObj") instance=ExtResource("14_r2etf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.05, -6.25)
-rotationSpeed = 10.0
-moveSpeed = 10.0
 pathManager = NodePath("../botPathMarkers")
 chargerObj = NodePath("../palletChargerUnit")
 
-[node name="crateChargerUnit" parent="room" unique_id=923556343 node_paths=PackedStringArray("assignedBot", "processStation", "roomArea", "unpackStations") instance=ExtResource("8_b8o64")]
+[node name="crateChargerUnit" parent="room" unique_id=923556343 node_paths=PackedStringArray("assignedBot", "processStations", "unloadStation", "roomArea") instance=ExtResource("8_b8o64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -6.25)
 script = ExtResource("9_bjiqq")
 assignedBot = NodePath("../crateBot")
-processStation = NodePath("../processingStation")
+processStations = [NodePath("../processingStation"), NodePath("../processingStation2")]
+unloadStation = NodePath("../unpackingStation")
+lonelyCrateWait = 10.0
 roomArea = NodePath("../Area3D")
-unpackStations = NodePath("../unpackingStation")
 
-[node name="palletChargerUnit" parent="room" unique_id=1839044556 node_paths=PackedStringArray("assignedBot", "storageRoomArea", "containerArea", "unpackStations", "storagePosA", "storagePosB") instance=ExtResource("8_b8o64")]
+[node name="palletChargerUnit" parent="room" unique_id=1839044556 node_paths=PackedStringArray("assignedBot", "storageRoomArea", "containerArea", "unpackStation", "storagePosA", "storagePosB", "containerPosMarkers") instance=ExtResource("8_b8o64")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.05, -6.25)
 assignedBot = NodePath("../palletBot")
 storageRoomArea = NodePath("../Area3D")
 containerArea = NodePath("../Container/containerA3D")
-unpackStations = NodePath("../unpackingStation")
+unpackStation = NodePath("../unpackingStation")
 storagePosA = NodePath("../markerA")
 storagePosB = NodePath("../markerB")
+containerPosMarkers = NodePath("../Container")
 
 [node name="Area3D" type="Area3D" parent="room" unique_id=184041294]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="room/Area3D" unique_id=608224505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
@@ -423,9 +438,67 @@ script = ExtResource("10_0utal")
 
 [node name="door" parent="room" unique_id=1161124829 instance=ExtResource("15_mmg3v")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, 0)
+unlockable = false
 
 [node name="mainMonitor" parent="room" unique_id=949887311 instance=ExtResource("15_l1e8k")]
 transform = Transform3D(-4.371139e-08, 0.17364818, 0.9848077, 0, 0.9848077, -0.17364818, -1, -7.590403e-09, -4.304731e-08, -6.782799, 3.5771158, 0)
+
+[node name="drinkVM" parent="room" unique_id=2074133122 instance=ExtResource("17_pm0y7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.102578, -0.0039260387, 6.589964)
+consumableScene = ExtResource("18_aahcg")
+consumableSet = "drink"
+mainText = "DRINK MACHINE"
+typeALabel1 = "BLAND E-DRINK"
+typeALabel2 = "FREE"
+typeBLabel1 = "PREMIUM E-DRINK"
+typeBLabel2 = "25 Points"
+
+[node name="foodVM" parent="room" unique_id=474991274 instance=ExtResource("17_pm0y7")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.102578, -0.0039260387, 6.589964)
+consumableScene = ExtResource("19_v82u7")
+consumableSet = "food"
+mainText = "FOOD MACHINE"
+typeALabel1 = "BLAND FOOD-PACK"
+typeALabel2 = "FREE"
+typeBLabel1 = "PREMIUM FOOD-PACK"
+typeBLabel2 = "25 Points"
+
+[node name="trashCan" parent="room" unique_id=467985966 instance=ExtResource("20_wpvjb")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.9528203, -0.0039258003, 6.55321)
+
+[node name="bed" parent="room" unique_id=1722128145 instance=ExtResource("21_65675")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9319928, 0, -6.4108825)
+
+[node name="MainTerminal" parent="room" unique_id=105346542 node_paths=PackedStringArray("deliverySpawner") instance=ExtResource("22_7q6jk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4292374, 0, -6.338982)
+deliverySpawner = NodePath("../delivery")
+
+[node name="breakoutMachine" parent="room" unique_id=1902991594 instance=ExtResource("23_k7r6m")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0.106348515, 0, -0.20282209)
+gameLabel = "BREAKOUT"
+gameScene = ExtResource("24_pm0y7")
+
+[node name="snekMachine" parent="room" unique_id=1293901071 instance=ExtResource("23_k7r6m")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 1.1063485, 0, -0.20282209)
+gameLabel = "SNEK"
+gameScene = ExtResource("25_egknf")
+
+[node name="ducks" type="Node3D" parent="room" unique_id=122223687]
+
+[node name="duck1" parent="room/ducks" unique_id=215982322 instance=ExtResource("26_6xcxq")]
+transform = Transform3D(0.9528836, 0, 0.3033361, 0, 1, 0, -0.3033361, 0, 0.9528836, 0.7451775, 0.15174967, -6.8149505)
+
+[node name="duck2" parent="room/ducks" unique_id=1976863220 instance=ExtResource("26_6xcxq")]
+transform = Transform3D(0.7391386, 0, -0.67355335, 0, 1, 0, 0.67355335, 0, 0.7391386, -6.792144, 0.110630184, -5.682629)
+
+[node name="duck3" parent="room/ducks" unique_id=608343433 instance=ExtResource("26_6xcxq")]
+transform = Transform3D(-0.9924318, -0.012036328, 0.12220583, -0.044391867, 0.9630461, -0.2656531, -0.11449237, -0.26906753, -0.9562919, -6.880588, 3.3931892, -3.0251088)
+
+[node name="duck4" parent="room/ducks" unique_id=1270516563 instance=ExtResource("26_6xcxq")]
+transform = Transform3D(-0.91965437, 0, -0.3927287, -1.8626451e-09, 1, 0, 0.3927287, 0, -0.91965437, 14.884062, 0.14974645, 0.32707238)
+
+[node name="delivery" type="Marker3D" parent="room" unique_id=866782378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.7224166, 0.41958892, 0.13060594)
 
 [node name="enviroment" type="Node3D" parent="." unique_id=1987539111]
 

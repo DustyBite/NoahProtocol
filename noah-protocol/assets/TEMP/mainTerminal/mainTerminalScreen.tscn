@@ -5,13 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://dkg7tkcrnufkq" path="res://assets/TEMP/mainTerminal/tabs/guideTab/guideTab.tscn" id="3_sfeww"]
 [ext_resource type="PackedScene" uid="uid://kn3pgmmldc6m" path="res://assets/TEMP/mainTerminal/tabs/upgradeTab/upgradeTab.tscn" id="4_0vdr2"]
 
-[node name="mainTerminalScreen" type="Control" unique_id=2037854877 node_paths=PackedStringArray("upgrades")]
+[node name="mainTerminalScreen" type="Control" unique_id=2037854877]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_4iut3")
-upgrades = [null, null, null, null, null, null, null, null, null]
 
 [node name="Panel" type="Panel" parent="." unique_id=454290730]
 layout_mode = 0

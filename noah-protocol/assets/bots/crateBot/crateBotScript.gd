@@ -9,6 +9,12 @@ class_name crateBot
 var baseMoveSpeed: float
 var baseRotationSpeed: float
 
+@export var standDistance: float = 0.1   # how close to get to a stand spot
+var standSpot: Node3D = null
+
+
+signal taskFinished
+
 
 func _ready() -> void:
 	super._ready()
@@ -16,32 +22,48 @@ func _ready() -> void:
 	baseRotationSpeed = rotationSpeed
 
 
-signal taskFinished
-
 func runTask(delta) -> void:
 	match currentTask:
 		"grab":
-			if isAtTarget(targetObj, grabDistance):
+			var goal = standSpot if standSpot != null else targetObj
+			var dist = standDistance if standSpot != null else grabDistance
+			if isAtTarget(goal, dist):
 				location = "grab"
 				if faceTarget(targetObj, delta) and grabCrate(targetObj):
 					finishTask()
 			else:
-				startPathTo(targetObj)
+				startPathTo(goal)
 		"drop":
-			if isAtTarget(targetLocation, dropDistance):
+			var goal = standSpot if standSpot != null else targetLocation
+			var dist = standDistance if standSpot != null else dropDistance
+			if isAtTarget(goal, dist):
 				location = "drop"
 				if faceTarget(targetLocation, delta) and dropCrate(targetObj, targetLocation):
 					finishTask()
 			else:
+				startPathTo(goal)
+		"move":   # new: just walk to a spot (used for going home)
+			if isAtTarget(targetLocation, dropDistance):
+				finishTask()
+			else:
 				startPathTo(targetLocation)
+
 
 func finishTask() -> void:
 	clearPath()
 	targetObj = null
 	targetLocation = null
+	standSpot = null
 	currentTask = "idle"
 	taskFinished.emit()   # keep this last
 
+
+# New: the charging station calls this to give the bot one task
+func startTask(task: String, obj, loc, stand = null) -> void:
+	#print("startTask: ", task, "  stand = ", stand)
+	assignTask(obj, loc, task)
+	standSpot = stand
+	rotateToFace = true
 
 # --- Grab and drop ---
 
