@@ -6,7 +6,9 @@ class_name WorldScript
 
 # Export var
 
+@export_group("DevMode")
 @export var devMode: bool = false
+@export var pointOverride: float = 0.0
 
 # Onready var
 
@@ -39,13 +41,13 @@ var hundredUnlock := false
 
 var duckCheck = true
 
-func _onready():
+func _ready():
 	player.worldRoot = self
-	
 	
 	Globals.devMode = devMode
 	
 	if devMode:
+		Globals.pointTotal = pointOverride
 		saveDirectory = "My Games/Dead Frequency/NOAHProtocol/Dev/"
 		saveFile = "devSave1"
 
@@ -54,9 +56,9 @@ func _process(_delta: float) -> void:
 	checkEmail()
 	
 	if Globals.unlockArray[8] == 1:
-		$room/breakoutMachine.global_position = Vector3(-1,0,4.5)
+		$room/breakoutMachine.global_position.y = 0.0
 	else:
-		$room/breakoutMachine.global_position = Vector3(-1,-10,4.5)
+		$room/breakoutMachine.global_position.y = -10
 	
 	if duckCheck:
 		checkDucks()

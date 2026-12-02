@@ -115,6 +115,6 @@ id: arcade_1
 name: ARCADE ACCESS
 cost: 250
 max: 1
-effect: none
+effect: arcade
 ---
-Unlocks PING
+Unlocks BREAKOUT

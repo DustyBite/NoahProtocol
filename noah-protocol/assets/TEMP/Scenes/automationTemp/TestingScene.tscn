@@ -81,6 +81,8 @@ sdfgi_read_sky_light = false
 
 [node name="root" type="Node3D" unique_id=503166850]
 script = ExtResource("1_l1e8k")
+devMode = true
+pointOverride = 10000.0
 
 [node name="room" type="Node3D" parent="." unique_id=1319655574]
 

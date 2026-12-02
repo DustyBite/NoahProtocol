@@ -122,7 +122,6 @@ func checkSlots(slot, card):
 	if slot.slottedItem != null and card != slot.slottedItem:
 		checkUpgrades()
 		
-		processing = true
 		
 		card = slot.slottedItem
 		slottedCard = true
@@ -138,6 +137,8 @@ func checkSlots(slot, card):
 			"corrupted":
 				currentTxt = invalidTxt
 				return
+		
+		processing = true
 		
 		slot.InteractOff()
 		await processCard(card)
