@@ -1,7 +1,6 @@
-extends Node3D
+extends chargerUnitBase
 
 # Export vars
-@export var assignedBot: crateBot
 @export var processStations: Array[Node]   # each has .crateProcessor.crateSlots
 @export var unloadStation: Node   # the station that has .unprocessedSlots and .processedSlots
 @export var lonelyCrateWait: float = 10.0  # seconds to wait for a second crate before taking a lone one
@@ -26,6 +25,11 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	super._process(delta)
+	
+	if !activeStation:
+		return
+	
 	if checkTimer > 0:
 		checkTimer -= delta
 		return

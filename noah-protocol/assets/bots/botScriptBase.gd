@@ -7,8 +7,8 @@ var currentTask: String = "idle"
 # Movement vars
 @export_group("Movement")
 @export var angelWindow: float = .5
-@export var rotationSpeed: float = 1.0
-@export var moveSpeed: float = 3.0
+@export var baseRotationSpeed: float = 1.0
+@export var baseMoveSpeed: float = 3.0
 @export var locTolerance: float = 0.05
 @export var pathManager: Node3D
 var pathNodes: Array
@@ -25,20 +25,30 @@ var rotateToFace: bool = false
 # Task vars
 var targetObj: Node
 var targetLocation: Node
+var activeBot: bool = false
 
+var rotationSpeed: float = 0.0
+var moveSpeed: float = 0.0
 
 
 var checkTimer: float = 1.0
 
 func _ready() -> void:
-	pass
+	moveSpeed = baseMoveSpeed
+	rotationSpeed = baseRotationSpeed
 
 
 func _process(delta: float) -> void:
+	if !activeBot:
+		return
+	
 	checkTask(delta)
 
 
 func _physics_process(delta: float) -> void:
+	if !activeBot:
+		return
+	
 	if location == "movement":
 		moveTo(delta)
 
@@ -54,6 +64,9 @@ func checkTask(delta) -> void:
 		checkTimer -= delta
 		runTask(delta)
 
+func updateSpeed(multipler):
+	moveSpeed = baseMoveSpeed * multipler
+	rotationSpeed = baseRotationSpeed * multipler
 
 # Override in child scripts to handle their own task names
 func runTask(_delta) -> void:

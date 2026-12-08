@@ -1,8 +1,17 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://5m8fp28n0qtb"]
 
 [ext_resource type="Texture2D" uid="uid://dic4238k2ngg4" path="res://DevAssets/Materials/PalletOne/Textures/DT_Yellow.png" id="1_fhsb1"]
+[ext_resource type="Shader" uid="uid://d0n12ue8wjkl2" path="res://assets/interactables/outlineShader.gdshader" id="2_o6s3l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_75g0d"]
+render_priority = 0
+shader = ExtResource("2_o6s3l")
+shader_parameter/outlineColor = Color(1, 1, 1, 1)
+shader_parameter/outlineThickness = 0.01
+shader_parameter/outlineToggle = false
 
 [resource]
+next_pass = SubResource("ShaderMaterial_75g0d")
 albedo_texture = ExtResource("1_fhsb1")
 uv1_triplanar = true
 texture_filter = 0

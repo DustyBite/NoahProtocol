@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c6h41qlk0yi45" path="res://assets/TEMP/doors/doorScript.gd" id="1_8oier"]
 [ext_resource type="Material" uid="uid://pvedlhfunyar" path="res://DevAssets/Materials/PalletOne/DM_White.tres" id="1_y707x"]
+[ext_resource type="PackedScene" uid="uid://civo0dh08k85d" path="res://assets/TEMP/doors/TEMPDoorLabel/doorLabel.tscn" id="2_8oier"]
 [ext_resource type="Material" uid="uid://w20ee7gyra2k" path="res://assets/TEMP/doors/materials/doorMat.tres" id="5_2lhaq"]
 [ext_resource type="PackedScene" uid="uid://demsuyyslodlp" path="res://assets/TEMP/doors/doorSwitch.tscn" id="5_8oier"]
 
@@ -118,6 +119,12 @@ shadow_mesh = SubResource("ArrayMesh_l15e5")
 
 [node name="door" type="Node3D" unique_id=1161124829]
 script = ExtResource("1_8oier")
+
+[node name="doorLabelA" parent="." unique_id=949887311 instance=ExtResource("2_8oier")]
+transform = Transform3D(1, 0, 0, 0, 0.98480767, -0.17364816, 0, 0.17364816, 0.98480767, 0, 2.5, 0)
+
+[node name="doorLabelB" parent="." unique_id=422445876 instance=ExtResource("2_8oier")]
+transform = Transform3D(-1, -1.5180804e-08, -8.6094616e-08, 0, 0.9848076, -0.17364816, 8.742278e-08, -0.17364816, -0.9848076, 0, 2.5, 0)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1579768091]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.5, 0)

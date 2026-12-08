@@ -5,9 +5,9 @@ unlock: start
 
 ---
 
-	Welcome to the IAP Training Simulation. Your task is simple, Process the data cards and purchase upgrades and objects that make your processing more efficient.
+	Welcome to the IAP Training Simulation. Your task is simple, Process the data cards and purchase upgrades and automation systems that make your processing more efficient.
 
-	Your first task is to process 6 data cards. Get started by Spawning a pallet of crates by using the button on the wall.
+	Your first task is to process 6 data cards. Get started by grabbed a crate from the pallets at the delivery station. Refer to the [Guide] tab if you are lost. 
 
 ===
 
@@ -18,7 +18,7 @@ unlock: sixCard
 
 ---
 
-	Good job on processing your first set of cards. This should have given you enough points that you can now start aquirming upgrades through the upgrades tab in this main terminal.
+	Good job on processing your first set of cards. This should have given you enough points that you can now start aquirming upgrades through the [Upgrades] tab in this terminal.
 
 	Continue processing cards and managing your personal stats.
 
@@ -33,7 +33,7 @@ unlock: hundredCard
 
 	Congratulations on processing 100 cards. This concludes the training module. Please feel free to reference back to this at any time should you feel lost or confused.
 	That is all
-- Director D. Wilson
+- Director H.Wilson
 
 ===
 

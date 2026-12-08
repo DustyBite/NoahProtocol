@@ -16,6 +16,8 @@ var activeTerminal = null
 #misc
 @export var worldRoot: Node3D
 @export var devMode: bool = false
+@export var toggleCrouch: bool = false
+@export var isCrouch: bool = false
 var inTerminal = false
 var inPauseMenu = false
 
@@ -55,13 +57,14 @@ var chargedThrow: bool = false
 var lastDragPosition = Vector3.ZERO
 var dragVelocity = Vector3.ZERO
 @export var dragStrength = 10.0  # How fast objects follow
-@export var dragOffset: float = 1.5   # Distance from camera
+@export var baseDragOffset: float = 1.5   # Distance from camera
 @export var throwMultiplier = 5.0
 
 # UI Items
 @onready var pauseUi := $playerUi/pauseUi
 @onready var mainUi := $playerUi/mainUi
-@onready var uiLabel := $playerUi/mainUi/Label
+@onready var uiButtonLabel := $playerUi/mainUi/buttonLabel
+@onready var uiTextLabel := $playerUi/mainUi/textLabel
 
 @onready var hStatUI := $playerUi/mainUi/hungerBar
 @onready var eStatUI := $playerUi/mainUi/exhaustionBar
@@ -83,11 +86,27 @@ var inGame: bool = false
 
 var drainRate: float = 0.25
 
+var dragOffset: float
+
+# TEMP
+
+@onready var controlsPanel := $"playerUi/mainUi/Controls Panel"
+var hideTemp: bool = false
+
+func hidePanelTemp():
+	hideTemp = !hideTemp
+	
+	if hideTemp:
+		controlsPanel.position.y = 855.0
+	elif !hideTemp:
+		controlsPanel.position.y = 650.0
 
 func _ready():
+	dragOffset = baseDragOffset
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	pauseUi.player = self
+	pauseUi.settingsTab.player = self
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _unhandled_input(event):
@@ -109,6 +128,9 @@ func _process(delta: float) -> void:
 		exitTerminal()
 	elif Input.is_action_just_pressed("pause"):
 		togglePause()
+	
+	if Input.is_action_just_pressed("HIDETEMP"):
+		hidePanelTemp()
 	
 	if isPaused:
 		return
@@ -166,12 +188,20 @@ func _physics_process(delta: float) -> void:
 	# Only do player movement if we have authority
 	if is_multiplayer_authority():
 		# Crouching
-		if Input.is_action_pressed("crouch"):
+		if toggleCrouch:
+			if Input.is_action_just_pressed("crouch"):
+				isCrouch = !isCrouch
+		elif !toggleCrouch:
+			if Input.is_action_pressed("crouch"):
+				isCrouch = true
+			else:
+				isCrouch = false
+		
+		if isCrouch:
 			currentSpeed = crouchingSpeed
 			head.position.y = lerp(head.position.y, 1.4 + crouchingDepth, delta * lerpSpeed)
 			standingCollisionShape.disabled = true
 			crouchingCollisionShape.disabled = false
-			
 		elif !playerHeightRC.is_colliding():
 			head.position.y = lerp(head.position.y, 1.4, delta * lerpSpeed)
 			standingCollisionShape.disabled = false
@@ -310,9 +340,9 @@ func sleep(camTarget):
 func chargeThrow(value):
 	chargedThrow = value
 	if value:
-		dragOffset = 1
+		dragOffset = 0.5
 	else:
-		dragOffset = 1.5
+		dragOffset = baseDragOffset
 
 func grabObject():
 	if intRay.is_colliding():
@@ -327,7 +357,7 @@ func grabObject():
 				draggedItem.onGrab()
 
 func releaseObject():
-	dragOffset = 1.5
+	dragOffset = baseDragOffset
 	if draggedItem:
 		# Apply throw velocity
 		if draggedItem is RigidBody3D:
@@ -383,8 +413,12 @@ func checkRayCol():
 				interItem.hover(false)
 			interItem = newItem
 		
+		
+		if "interactText" in newItem:
+			uiTextLabel.text = newItem.interactText
+		
 		if "interactButton" in newItem:
-			uiLabel.text = newItem.interactButton
+			uiButtonLabel.text = newItem.interactButton
 		
 		if interItem.has_method("hover"):
 			interItem.hover(true)
@@ -393,7 +427,8 @@ func checkRayCol():
 			if interItem.has_method("hover"):
 				interItem.hover(false)
 		interItem = null
-		uiLabel.text = ""
+		uiTextLabel.text = ""
+		uiButtonLabel.text = ""
 
 func toggleFlashlight():
 	if flashlightToggle == 0:

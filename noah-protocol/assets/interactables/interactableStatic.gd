@@ -5,6 +5,7 @@ class_name InteractableStatic
 
 @export var hoverMeshArray: Array[Node]
 
+@export var interactText: String = ""
 @export var interactButton: String = ""
 
 # Onready vars

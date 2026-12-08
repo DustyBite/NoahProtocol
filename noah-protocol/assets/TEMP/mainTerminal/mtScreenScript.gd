@@ -20,6 +20,8 @@ extends Control
 @onready var achievmentsTab = $Panel/achivementsTab
 @onready var saveTab = $Panel/saveTab
 
+@onready var pointsLabel := $Panel/mainNavigation/pointsLabel
+@onready var cardLabel := $Panel/mainNavigation/cardsLabel
 
 # basic vars
 
@@ -33,11 +35,27 @@ var saveTabNum: int = 0
 
 var currentUpgrade = 0
 
+var blinkFlip: bool = true
+var blinkTimer: float = 0.0
+var blinkInterval: float = 0.5  # seconds per blink
+
 func _ready() -> void:
 	upgradeTab.mainTerminal = mainTerminal
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	checkUnlocks()
+	
+	updatePoints()
+	updateCardTotal()
+	
+	if Globals.hasUnreadEmail():
+		blinkTimer += delta
+		if blinkTimer >= blinkInterval:
+			blinkTimer = fmod(blinkTimer, blinkInterval)
+			blinkIndic()
+	else:
+		blinkFlip = false
+		blinkIndic()
 
 func _input(event: InputEvent) -> void:
 	
@@ -70,6 +88,37 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("select"):
 		if activeTab == upgradeTab:
 			upgradeTab.buy()
+
+func blinkIndic():
+	blinkFlip = !blinkFlip
+	
+	if blinkFlip:
+		tabButtons[1].text = "EMAIL"
+	else:
+		tabButtons[1].text = "EMAIL *"
+
+func updatePoints():
+	var pointsText: String = str(int(Globals.pointTotal))
+	var i = 34 - pointsText.length()
+	var dotText: String = ""
+	while i >= 0:
+		i -= 1
+		dotText += "_"
+	
+	var finalText: String = "POINTS :" + dotText + pointsText
+	pointsLabel.text = finalText
+
+func updateCardTotal():
+	var cardTotal: String = str(int(Globals.cardsProcessed))
+	
+	var i = 10 - cardTotal.length()
+	var spaceText = ""
+	while i >= 0:
+		i -= 1
+		spaceText += "_"
+	
+	var finalText: String = "CARDS PROCESSED :" + spaceText + cardTotal
+	cardLabel.text = finalText
 
 func setActiveTab(tabNumber):
 	if activeTab == null:

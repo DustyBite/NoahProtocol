@@ -12,7 +12,7 @@ extends InteractableStatic
 @onready var emailIndicator = $newEmailIndicator
 
 @onready var greyMat:= preload("res://DevAssets/Materials/PalletOne/DM_Grey.tres")
-@onready var yellowMat:= preload("res://DevAssets/Materials/PalletOne/DM_Yellow.tres")
+@onready var yellowMat:= preload("res://DevAssets/Materials/EmissionPallet/DM_YellowEmission.tres")
 
 # Basic var
 

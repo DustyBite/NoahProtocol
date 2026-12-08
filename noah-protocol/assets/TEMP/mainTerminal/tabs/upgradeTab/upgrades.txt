@@ -93,13 +93,46 @@ Gives you a card that you can use to upgrade the wiping speed with a multiplayer
 
 id: automation
 name: AUTOMATION UPGRADE
-cost: 5000
+cost: 2500
 max: 2
 effect: spawnUpgrade
 type: automationRack
 value: tier1
 ---
-Gives you a card that you can use to upgrade the wiping speed to be double the speed
+Gives you the rack you can use to start Automating the card processing
+===
+
+id: botRacks_1
+name: BOT TIER I
+cost: 500
+max: 2
+effect: spawnUpgrade
+type: botRack
+value: tier1
+---
+Tier 1 moving speed for the bots.
+===
+
+id: botRacks_2
+name: BOT TIER II
+cost: 1500
+max: 2
+effect: spawnUpgrade
+type: botRack
+value: tier2
+---
+Tier 2 moving speed for the bots.
+===
+
+id: botRacks_3
+name: BOT TIER III
+cost: 5000
+max: 2
+effect: spawnUpgrade
+type: botRack
+value: tier3
+---
+Tier 3 moving speed for the bots.
 ===
 
 id: food_1

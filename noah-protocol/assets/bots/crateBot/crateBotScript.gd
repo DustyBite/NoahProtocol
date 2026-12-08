@@ -6,9 +6,6 @@ class_name crateBot
 @export var grabDistance: float = 0.8      # how close to get before grabbing
 @export var dropDistance: float = 0.8      # how close to get before dropping
 
-var baseMoveSpeed: float
-var baseRotationSpeed: float
-
 @export var standDistance: float = 0.1   # how close to get to a stand spot
 var standSpot: Node3D = null
 
@@ -18,8 +15,6 @@ signal taskFinished
 
 func _ready() -> void:
 	super._ready()
-	baseMoveSpeed = moveSpeed
-	baseRotationSpeed = rotationSpeed
 
 
 func runTask(delta) -> void:
@@ -79,7 +74,6 @@ func grabCrate(crate) -> bool:
 
 	carrySlot.slotItem(crate)
 	carrySlot.InteractOff()   # player can't grab it off the bot
-	updateSpeed()
 	return true
 
 
@@ -96,7 +90,6 @@ func dropCrate(crate, target) -> bool:
 		crate.reparent(get_tree().current_scene)
 		crate.place()
 
-	updateSpeed()
 	return true
 
 
@@ -115,13 +108,6 @@ func heldCount() -> int:
 		if slot.slottedItem != null:
 			count += 1
 	return count
-
-
-func updateSpeed() -> void:
-	var factor := 0.5 if heldCount() > 0 else 1.0
-	moveSpeed = baseMoveSpeed * factor
-	rotationSpeed = baseRotationSpeed * factor
-
 
 # Turns toward the target. Returns true once facing it.
 func faceTarget(target: Node3D, delta) -> bool:

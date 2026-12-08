@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://b2tqmx5p44vs2"]
+
+[ext_resource type="Script" uid="uid://c6x167tdh0tjm" path="res://assets/TEMP/terminals/deliveryTerminal/deliveryTerminalScript.gd" id="1_afyhk"]
+[ext_resource type="PackedScene" uid="uid://bh8ed2i5b7ewc" path="res://assets/interactables/button/button.tscn" id="2_hmw7p"]
+[ext_resource type="Material" uid="uid://873nptvltcdk" path="res://DevAssets/Materials/OldPallet/DTPO_Mat_SoftOrange.tres" id="3_25i4c"]
+[ext_resource type="Shader" uid="uid://ddxnmur0gudl" path="res://assets/TEMP/overlays/crtShader.gdshader" id="4_i653t"]
+[ext_resource type="Shader" uid="uid://cgth4e6bigage" path="res://assets/TEMP/overlays/rgbSeperator.gdshader" id="5_yw1tf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(1, 2.1, 0.1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_fputm"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_rys7q"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1aoh8"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_fputm")
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_rys7q")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_un616"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_1aoh8")
+size = Vector2(0.8, 0.6)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4slpf"]
+shader = ExtResource("4_i653t")
+shader_parameter/curvature = 7.0
+shader_parameter/vignette_strength = 0.15
+shader_parameter/vignette_power = 4.5
+shader_parameter/scanline_intensity = 0.1
+
+[sub_resource type="QuadMesh" id="QuadMesh_7evyk"]
+size = Vector2(1600, 900)
+center_offset = Vector3(800, 450, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_djghr"]
+shader = ExtResource("5_yw1tf")
+shader_parameter/screen_size = Vector2(16, 9)
+shader_parameter/screenSizeMultiplier = 30.0
+shader_parameter/brightness_boost = 2.5
+shader_parameter/bleed = 0.5
+shader_parameter/effect_strength = 0.25
+shader_parameter/gap_strength = 0.5
+shader_parameter/scanline_strength = 0.50000002375
+
+[sub_resource type="QuadMesh" id="QuadMesh_lcwtq"]
+size = Vector2(1600, 900)
+center_offset = Vector3(800, 450, 0)
+
+[node name="DeliveryTerminal" type="Node3D" unique_id=2069114343]
+script = ExtResource("1_afyhk")
+
+[node name="button" parent="." unique_id=695884298 node_paths=PackedStringArray("interactItem") instance=ExtResource("2_hmw7p")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 1.25, 0.05)
+interactItem = NodePath("..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1696245698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+material_override = ExtResource("3_25i4c")
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="screen" type="MeshInstance3D" parent="." unique_id=1495920687]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 1.6843972, 0.05132684)
+mesh = SubResource("PlaneMesh_un616")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=28516459]
+size = Vector2i(400, 300)
+
+[node name="Control" type="Control" parent="SubViewport" unique_id=1915693508]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="SubViewport/Control" unique_id=1204605540]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 300.0
+
+[node name="title" type="Label" parent="SubViewport/Control/Panel" unique_id=1131140852]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 32
+text = "DELIVERY TERMINAL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="labelA" type="Label" parent="SubViewport/Control/Panel" unique_id=1645051751]
+layout_mode = 0
+offset_top = 45.0
+offset_right = 400.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 20
+text = "Pallets in Container"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="labelB" type="Label" parent="SubViewport/Control/Panel" unique_id=305569690]
+layout_mode = 0
+offset_top = 125.0
+offset_right = 400.0
+offset_bottom = 165.0
+theme_override_font_sizes/font_size = 20
+text = "Processed Pallets"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="counterA" type="Label" parent="SubViewport/Control/Panel" unique_id=1858143857]
+layout_mode = 0
+offset_top = 85.0
+offset_right = 400.0
+offset_bottom = 125.0
+theme_override_font_sizes/font_size = 20
+text = "0/10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="counterB" type="Label" parent="SubViewport/Control/Panel" unique_id=1186750838]
+layout_mode = 0
+offset_top = 165.0
+offset_right = 400.0
+offset_bottom = 205.0
+theme_override_font_sizes/font_size = 20
+text = "0/10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="textLabel" type="Label" parent="SubViewport/Control/Panel" unique_id=1019943405]
+layout_mode = 0
+offset_top = 205.0
+offset_right = 400.0
+offset_bottom = 245.0
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="screenEffects" type="Node2D" parent="SubViewport" unique_id=1044177707]
+
+[node name="crtEffectLayer" type="CanvasLayer" parent="SubViewport/screenEffects" unique_id=280428032]
+
+[node name="crtShader" type="MeshInstance2D" parent="SubViewport/screenEffects/crtEffectLayer" unique_id=1292401990]
+material = SubResource("ShaderMaterial_4slpf")
+mesh = SubResource("QuadMesh_7evyk")
+
+[node name="rgbSeperatorLayer" type="CanvasLayer" parent="SubViewport/screenEffects" unique_id=330365167]
+visible = false
+
+[node name="rgbSeperator" type="MeshInstance2D" parent="SubViewport/screenEffects/rgbSeperatorLayer" unique_id=759610129]
+material = SubResource("ShaderMaterial_djghr")
+mesh = SubResource("QuadMesh_lcwtq")

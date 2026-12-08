@@ -11,12 +11,18 @@ extends Node
 
 @export var unlockable: bool = true
 
+@export_group("Labels")
+@export var labelA: String = ""
+@export var labelB: String = ""
 # Onready var
 
 @onready var leftDoor := $leftDoor
 @onready var rightDoor := $rightDoor
 
 @onready var acTimer: Timer = $autoCloseTimer
+
+@onready var doorLabelA := $doorLabelA
+@onready var doorLabelB := $doorLabelB
 
 # Basic var
 
@@ -29,6 +35,9 @@ var doorBlocked: bool = false
 var locked: bool = false
 
 func _ready() -> void:
+	doorLabelA.LabelItem.text = labelA
+	doorLabelB.LabelItem.text = labelB
+	
 	if !unlockable:
 		locked = true
 	

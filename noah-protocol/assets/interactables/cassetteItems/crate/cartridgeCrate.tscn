@@ -78,6 +78,7 @@ hoverMeshArray = [NodePath("base"), NodePath("lidRotate/lid")]
 chargeThrow = false
 removeCol = false
 type = "crate"
+interactText = "OPEN CRATE"
 interactButton = "[ E ]"
 
 [node name="base" type="MeshInstance3D" parent="." unique_id=230892069]

@@ -14,6 +14,8 @@ extends Panel
 @onready var textColorRec = $textColorRec
 @onready var hoverColorRec = $hoverColorRec
 
+var player
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	HoverColorSliders[0].value = Globals.hoverColor.r * 100
@@ -30,3 +32,10 @@ func _process(_delta: float) -> void:
 	Globals.hoverColor = hoverColorNew
 	
 	textColorRec.color = textColorNew
+
+func _on_check_button_toggled(toggled_on: bool) -> void:
+	if player != null:
+		player.toggleCrouch = toggled_on
+
+func _on_check_button_2_toggled(toggled_on: bool) -> void:
+	Globals.devMode = toggled_on

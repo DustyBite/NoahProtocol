@@ -14,6 +14,7 @@ class_name InteractableDynamic
 @export var placable: bool = true
 @export var type: String
 
+@export var interactText: String = ""
 @export var interactButton: String = ""
 
 # Onready vars

@@ -13,10 +13,10 @@ func _ready() -> void:
 	mesh.set_surface_override_material(0, mat)
 
 func _process(_delta: float) -> void:
+	updateScanner()
 	if doorMain.locked != lockStatus:
-		print(lockStatus)
+		#print(lockStatus)
 		lockStatus = doorMain.locked
-		updateScanner()
 
 func updateScanner():
 	var color = Color(0,0.5,0)

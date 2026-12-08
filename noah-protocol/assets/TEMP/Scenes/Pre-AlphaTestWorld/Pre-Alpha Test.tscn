@@ -16,9 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://c2ehxgywv6fp1" path="res://assets/TEMP/trashCan/trashCan.tscn" id="13_errtw"]
 [ext_resource type="PackedScene" uid="uid://c0x6xtnr1kbt4" path="res://assets/TEMP/bed/bed.tscn" id="14_3vp2f"]
 [ext_resource type="PackedScene" uid="uid://4p2fvjs4q43o" path="res://assets/TEMP/mainTerminal/mainTerminal.tscn" id="15_bmyng"]
-[ext_resource type="PackedScene" uid="uid://bgfk47tea34py" path="res://assets/TEMP/ArcadeMachines/arcadeMachine.tscn" id="16_tq6an"]
+[ext_resource type="PackedScene" uid="uid://bgfk47tea34py" path="res://assets/TEMP/ArcadeMachines/arcadeMachine3x4.tscn" id="16_tq6an"]
 [ext_resource type="PackedScene" uid="uid://ddn2vmru6xuh8" path="res://assets/TEMP/ArcadeMachines/Games/Snake/Scenes/board.tscn" id="17_7eint"]
-[ext_resource type="PackedScene" uid="uid://c451bthbu4or" path="res://assets/TEMP/ArcadeMachines/Games/Ping/pingScene.tscn" id="17_rllff"]
+[ext_resource type="PackedScene" path="res://assets/TEMP/ArcadeMachines/Games/Ping/pingScene.tscn" id="17_rllff"]
 [ext_resource type="PackedScene" uid="uid://c16j83dp2ptx0" path="res://assets/TEMP/ducks/duck.tscn" id="18_jrnnp"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_g4v7s"]

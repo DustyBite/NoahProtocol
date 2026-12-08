@@ -1,6 +1,6 @@
 extends InteractableDynamic
 
-@export_enum("processingRack", "uploadingRack", "wipingRack", "automationRack") var slotType : String
+@export_enum("processingRack", "uploadingRack", "wipingRack", "automationRack", "botRack") var slotType : String
 @export_enum("tier1", "tier2", "tier3") var tier : String
 
 @export var multipler: float = 1.0
@@ -19,6 +19,7 @@ extends InteractableDynamic
 @onready var uploadingMat := preload("res://DevAssets/Materials/PalletOne/DM_Yellow.tres")
 @onready var wipingMat := preload("res://DevAssets/Materials/PalletOne/DM_BrightRed.tres")
 @onready var automationMat := preload("res://DevAssets/Materials/PalletOne/DM_Cyan.tres")
+@onready var botMat := preload("res://DevAssets/Materials/PalletOne/DM_White.tres")
 
 @onready var tier1Mat := preload("res://DevAssets/Materials/PalletOne/DM_Grey.tres")
 @onready var tier2Mat := preload("res://DevAssets/Materials/PalletOne/DM_Green.tres")
@@ -60,6 +61,8 @@ func setIndicators():
 			slotIndicatorMesh.material_override = wipingMat
 		"automationRack":
 			slotIndicatorMesh.material_override = automationMat
+		"botRack":
+			slotIndicatorMesh.material_override = botMat
 	
 	match tier:
 		"tier1":

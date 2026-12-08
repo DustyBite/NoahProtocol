@@ -12,11 +12,12 @@ size = Vector3(0.1, 0.1, 0.1)
 [sub_resource type="BoxMesh" id="BoxMesh_rllff"]
 size = Vector3(0.15, 0.1, 0.175)
 
-[node name="StaticBody3D" type="StaticBody3D" unique_id=215982322 node_paths=PackedStringArray("hoverMesh")]
+[node name="duck" type="StaticBody3D" unique_id=215982322 node_paths=PackedStringArray("hoverMeshArray")]
 collision_layer = 128
 collision_mask = 128
 script = ExtResource("1_q3qh4")
-hoverMesh = NodePath("mesh")
+hoverMeshArray = [NodePath("mesh/duckMesh"), NodePath("mesh/duckMesh2")]
+interactText = "COLLECT DUCK"
 interactButton = "[ E ]"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=182560608]

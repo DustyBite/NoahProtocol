@@ -1,7 +1,6 @@
-extends Node3D
-# Export Vars
+extends chargerUnitBase
 
-@export var assignedBot: Node
+# Export Vars
 
 @export_category("area3Ds")
 @export var storageRoomArea: Area3D
@@ -38,6 +37,10 @@ func _ready() -> void:
 		containerSlots = containerPosMarkers.markerArray
 
 func _process(delta: float) -> void:
+	super._process(delta)
+	
+	if !activeStation:
+		return
 	
 	if checkTimer <= 0:
 		checkTimer = 1.0

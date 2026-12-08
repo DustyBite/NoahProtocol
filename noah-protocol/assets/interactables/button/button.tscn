@@ -8,14 +8,15 @@
 size = Vector3(0.2, 0.3, 0.15)
 
 [sub_resource type="BoxMesh" id="BoxMesh_tjbmk"]
+material = ExtResource("3_ktq1g")
 size = Vector3(0.2, 0.3, 0.1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_mrnq2"]
 size = Vector3(0.15, 0.25, 0.1)
 
-[node name="button" type="Node3D" unique_id=695884298 node_paths=PackedStringArray("hoverMesh")]
+[node name="button" type="Node3D" unique_id=695884298 node_paths=PackedStringArray("hoverMeshArray")]
 script = ExtResource("1_r2o56")
-hoverMesh = NodePath("mesh")
+hoverMeshArray = [NodePath("mesh/plate"), NodePath("mesh/switch")]
 interactButton = "[ E ]"
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2143713517]
@@ -30,7 +31,6 @@ shape = SubResource("BoxShape3D_wcbon")
 
 [node name="plate" type="MeshInstance3D" parent="mesh" unique_id=1947430281]
 mesh = SubResource("BoxMesh_tjbmk")
-surface_material_override/0 = ExtResource("3_ktq1g")
 
 [node name="switch" type="MeshInstance3D" parent="mesh" unique_id=452707111]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)

@@ -13,6 +13,7 @@ class_name WorldScript
 # Onready var
 
 @onready var player = $room/player
+@onready var mainTerminal = $room/MainTerminal
 
 #Spawnables
 @onready var palletScene = preload("res://assets/TEMP/pallet/pallet.tscn")
@@ -41,15 +42,25 @@ var hundredUnlock := false
 
 var duckCheck = true
 
+var newStart: bool = true
+
 func _ready():
 	player.worldRoot = self
 	
 	Globals.devMode = devMode
 	
-	if devMode:
-		Globals.pointTotal = pointOverride
-		saveDirectory = "My Games/Dead Frequency/NOAHProtocol/Dev/"
-		saveFile = "devSave1"
+	if newStart:
+		Globals.pointTotal = 0.0
+		Globals.cardsProcessed = 0.0
+		
+		if devMode:
+			Globals.pointTotal = pointOverride
+			saveDirectory = "My Games/Dead Frequency/NOAHProtocol/Dev/"
+			saveFile = "devSave1"
+		else:
+			mainTerminal.interact(player)
+	
+	
 
 func _process(_delta: float) -> void:
 	
@@ -87,7 +98,6 @@ func checkDucks():
 func getSaveDrectory() -> String:
 	var userProfile = OS.get_environment("USERPROFILE")
 	return userProfile + "/Documents/" + saveDirectory
-
 
 func ensureSaveDirectory() -> void:
 	var directory = getSaveDrectory()
@@ -202,7 +212,6 @@ func saveObjectData(objArray, objType):
 		data.append(entry)
 
 	return data
-
 
 func spawnFromData(v, objScene, objArray, objType):
 	if typeof(v) != TYPE_ARRAY:

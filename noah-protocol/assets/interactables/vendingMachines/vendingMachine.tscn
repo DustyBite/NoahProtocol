@@ -186,12 +186,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.75, 0.35)
 script = ExtResource("4_piql2")
 interactItem = NodePath("..")
 buttonB = false
+interactText = "DISPENSE"
 
 [node name="buttonB" parent="." unique_id=1587036666 node_paths=PackedStringArray("interactItem") instance=ExtResource("2_hdwwe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.3, 0.35)
 script = ExtResource("4_piql2")
 interactItem = NodePath("..")
 buttonB = true
+interactText = "DISPENSE"
 
 [node name="spawnSpot" type="Marker3D" parent="." unique_id=955531099]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.6)

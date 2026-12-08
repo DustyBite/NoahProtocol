@@ -1,21 +1,21 @@
-[gd_scene format=3 uid="uid://bgfk47tea34py"]
+[gd_scene format=3 uid="uid://8no6812eugbi"]
 
-[ext_resource type="Script" uid="uid://wvqtirgh7cuq" path="res://assets/TEMP/ArcadeMachines/arcadeMachineScript.gd" id="1_088cu"]
-[ext_resource type="Material" uid="uid://873nptvltcdk" path="res://DevAssets/Materials/OldPallet/DTPO_Mat_SoftOrange.tres" id="1_wn1ai"]
-[ext_resource type="Shader" uid="uid://ddxnmur0gudl" path="res://assets/TEMP/overlays/crtShader.gdshader" id="3_j5w5g"]
-[ext_resource type="Shader" uid="uid://cgth4e6bigage" path="res://assets/TEMP/overlays/rgbSeperator.gdshader" id="4_hst2r"]
+[ext_resource type="Script" uid="uid://wvqtirgh7cuq" path="res://assets/TEMP/ArcadeMachines/arcadeMachineScript.gd" id="1_s8p10"]
+[ext_resource type="Material" uid="uid://873nptvltcdk" path="res://DevAssets/Materials/OldPallet/DTPO_Mat_SoftOrange.tres" id="2_icbkb"]
+[ext_resource type="Shader" uid="uid://ddxnmur0gudl" path="res://assets/TEMP/overlays/crtShader.gdshader" id="3_ecguj"]
+[ext_resource type="Shader" uid="uid://cgth4e6bigage" path="res://assets/TEMP/overlays/rgbSeperator.gdshader" id="4_n6n81"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
-size = Vector3(0.8, 0.3, 1)
+size = Vector3(0.9, 0.3, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_hst2r"]
-size = Vector3(0.8, 0.8, 1)
+size = Vector3(0.9, 0.8, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_m481m"]
-size = Vector3(0.8, 0.9, 0.4)
+size = Vector3(0.9, 0.9, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5myyu"]
-size = Vector3(0.8, 1, 0.5)
+size = Vector3(0.9, 1, 0.5)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_m481m"]
 viewport_path = NodePath("gameSubviewport")
@@ -33,7 +33,7 @@ texture_filter = 0
 [sub_resource type="PlaneMesh" id="PlaneMesh_hst2r"]
 resource_local_to_scene = true
 material = SubResource("StandardMaterial3D_5myyu")
-size = Vector2(0.6, 0.8)
+size = Vector2(0.8, 0.6)
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_yf5fn"]
 viewport_path = NodePath("machineLabelSubviewport")
@@ -53,7 +53,7 @@ material = SubResource("StandardMaterial3D_g4v7s")
 size = Vector2(0.7, 0.2)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5myyu"]
-shader = ExtResource("3_j5w5g")
+shader = ExtResource("3_ecguj")
 shader_parameter/curvature = 7.0
 shader_parameter/vignette_strength = 0.15
 shader_parameter/vignette_power = 4.5
@@ -64,7 +64,7 @@ size = Vector2(1600, 900)
 center_offset = Vector3(800, 450, 0)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qso4w"]
-shader = ExtResource("4_hst2r")
+shader = ExtResource("4_n6n81")
 shader_parameter/screen_size = Vector2(16, 9)
 shader_parameter/screenSizeMultiplier = 30.0
 shader_parameter/brightness_boost = 2.5
@@ -78,14 +78,14 @@ size = Vector2(1600, 900)
 center_offset = Vector3(800, 450, 0)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(0.8, 2, 1)
+size = Vector3(0.9, 2, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_j5w5g"]
-size = Vector3(0.8, 1, 0.5)
+size = Vector3(0.9, 1, 0.5)
 
-[node name="arcadeMachine" type="Node3D" unique_id=1902991594 node_paths=PackedStringArray("hoverMesh")]
-script = ExtResource("1_088cu")
-hoverMesh = NodePath("Meshes/MeshInstance3D3")
+[node name="arcadeMachine4x3" type="Node3D" unique_id=1902991594]
+script = ExtResource("1_s8p10")
+interactText = "ENTER TERMINAL"
 interactButton = "[ E ]"
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1767122183]
@@ -95,23 +95,23 @@ transform = Transform3D(1, 0, 0, 0, 0.9659259, 0.25881907, 0, -0.25881907, 0.965
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Meshes" unique_id=1939840590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8503811, 0)
-material_override = ExtResource("1_wn1ai")
+material_override = ExtResource("2_icbkb")
 mesh = SubResource("BoxMesh_yf5fn")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Meshes" unique_id=681331042]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
-material_override = ExtResource("1_wn1ai")
+material_override = ExtResource("2_icbkb")
 mesh = SubResource("BoxMesh_hst2r")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="Meshes" unique_id=565894046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.3)
-material_override = ExtResource("1_wn1ai")
+material_override = ExtResource("2_icbkb")
 mesh = SubResource("BoxMesh_m481m")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Meshes" unique_id=156046088]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 1.2023169, -0.11220905)
 mesh = SubResource("BoxMesh_5myyu")
-surface_material_override/0 = ExtResource("1_wn1ai")
+surface_material_override/0 = ExtResource("2_icbkb")
 
 [node name="gameScreen" type="MeshInstance3D" parent="Meshes/MeshInstance3D3" unique_id=1398215729]
 transform = Transform3D(1, 4.371139e-08, -4.371139e-08, -4.371139e-08, -4.371139e-08, -1, -4.371139e-08, 1, -4.3711385e-08, 0, 0, 0.255)
