@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ct6nitabrohvj" path="res://assets/interactables/cassetteItems/crate/crateScript.gd" id="1_4mv0m"]
 [ext_resource type="Material" uid="uid://dx8ek5u72sodt" path="res://assets/interactables/cassetteItems/crate/crateMaterial/crateMaterial.tres" id="2_bqifi"]
+[ext_resource type="AudioStream" uid="uid://cd3bq5ibivk0p" path="res://assets/Audio/computer/freesound_community-open-big-military-case-47807.mp3" id="2_gyt05"]
 [ext_resource type="PackedScene" uid="uid://4ly8b4rvecio" path="res://assets/interactables/Slots/cardSlot.tscn" id="4_plsdc"]
 [ext_resource type="Script" uid="uid://d3jn3av1qgfhr" path="res://assets/interactables/cassetteItems/cardSlotScript.gd" id="5_sitlc"]
 
@@ -70,16 +71,17 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_xl8aa")
 
-[node name="cartridgeCrate" type="RigidBody3D" unique_id=1567765031 node_paths=PackedStringArray("hoverMeshArray") groups=["crate"]]
+[node name="cartridgeCrate" type="RigidBody3D" unique_id=1567765031 groups=["crate"]]
 collision_layer = 195
 collision_mask = 3
 script = ExtResource("1_4mv0m")
-hoverMeshArray = [NodePath("base"), NodePath("lidRotate/lid")]
+openSound = Array[AudioStream]([ExtResource("2_gyt05")])
 chargeThrow = false
 removeCol = false
 type = "crate"
 interactText = "OPEN CRATE"
 interactButton = "[ E ]"
+grabDistanceClose = 1.0
 
 [node name="base" type="MeshInstance3D" parent="." unique_id=230892069]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -120,3 +122,6 @@ script = ExtResource("5_sitlc")
 [node name="slot6" parent="slotMarkers" unique_id=865597916 instance=ExtResource("4_plsdc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0, 0.165)
 script = ExtResource("5_sitlc")
+
+[node name="audioPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1099246208]
+max_distance = 2.0

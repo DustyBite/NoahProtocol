@@ -57,7 +57,8 @@ var chargedThrow: bool = false
 var lastDragPosition = Vector3.ZERO
 var dragVelocity = Vector3.ZERO
 @export var dragStrength = 10.0  # How fast objects follow
-@export var baseDragOffset: float = 1.5   # Distance from camera
+@export var baseDragOffsetFar: float = 1.5   # Distance from camera
+@export var baseDragOffsetClose: float = 0.5   # Distance from camera
 @export var throwMultiplier = 5.0
 
 # UI Items
@@ -88,6 +89,17 @@ var drainRate: float = 0.25
 
 var dragOffset: float
 
+# Audio
+
+@onready var audioPlayer := $AudioStreamPlayer3D
+
+@export_group("Sound")
+@export var walkSounds: Array[AudioStream] = []
+@export var runSounds: Array[AudioStream] = []
+@export var jumpSounds: Array[AudioStream] = []
+
+var currentSound : String = ""
+
 # TEMP
 
 @onready var controlsPanel := $"playerUi/mainUi/Controls Panel"
@@ -102,7 +114,7 @@ func hidePanelTemp():
 		controlsPanel.position.y = 650.0
 
 func _ready():
-	dragOffset = baseDragOffset
+	dragOffset = baseDragOffsetFar
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	pauseUi.player = self
@@ -134,6 +146,8 @@ func _process(delta: float) -> void:
 	
 	if isPaused:
 		return
+	
+	playSound()
 	
 	sanityCheck()
 	
@@ -187,6 +201,7 @@ func _physics_process(delta: float) -> void:
 	
 	# Only do player movement if we have authority
 	if is_multiplayer_authority():
+		var baseMovement = ""
 		# Crouching
 		if toggleCrouch:
 			if Input.is_action_just_pressed("crouch"):
@@ -209,8 +224,10 @@ func _physics_process(delta: float) -> void:
 			
 			if Input.is_action_pressed("sprint"):
 				currentSpeed = sprintingSpeed
+				baseMovement = "run"
 			else:
 				currentSpeed = walkingSpeed
+				baseMovement = "walk"
 		
 		# Gravity
 		if not is_on_floor():
@@ -226,7 +243,16 @@ func _physics_process(delta: float) -> void:
 		var right = -global_transform.basis.x
 		var relative_direction = (right * input_dir.x + forward * input_dir.y).normalized()
 		direction = lerp(direction, relative_direction, delta * lerpSpeed)
+		
+		var isMoving = Vector2(direction.x, direction.z).length() > 0.1
 
+		if !is_on_floor():
+			currentSound = "jump"
+		elif isMoving:
+			currentSound = baseMovement
+		else:
+			currentSound = ""
+		
 		if direction != Vector3.ZERO:
 			velocity.x = direction.x * (currentSpeed - (hungerMod * 4))
 			velocity.z = direction.z * (currentSpeed - (hungerMod * 4))
@@ -235,6 +261,7 @@ func _physics_process(delta: float) -> void:
 			velocity.z = move_toward(velocity.z, 0, (currentSpeed - (hungerMod * 4)))
 		
 		move_and_slide()
+		
 		
 		for i in get_slide_collision_count():
 			var collision = get_slide_collision(i)
@@ -246,6 +273,25 @@ func _physics_process(delta: float) -> void:
 			
 				var push_direction = -collision.get_normal()
 				collider.apply_force(push_direction * push_force * currentSpeed, collision_point - collider.global_position)
+
+func playSound():
+	match currentSound:
+		"walk":
+			#print("Walking")
+			
+			if not audioPlayer.playing:
+				var sound = randi_range(0, walkSounds.size()-1)
+				audioPlayer.stream = walkSounds[sound]
+				audioPlayer.play()
+		"run":
+			#print("Running")
+			
+			if not audioPlayer.playing:
+				var sound = randi_range(0, runSounds.size()-1)
+				audioPlayer.stream = runSounds[sound]
+				audioPlayer.play()
+		"jump":
+			print("jumping")
 
 func sanityCheck():
 	var sanityNorm = clampf(sanity / 100.0, 0.0, 1.0)
@@ -340,9 +386,9 @@ func sleep(camTarget):
 func chargeThrow(value):
 	chargedThrow = value
 	if value:
-		dragOffset = 0.5
+		dragOffset = baseDragOffsetClose
 	else:
-		dragOffset = baseDragOffset
+		dragOffset = baseDragOffsetFar
 
 func grabObject():
 	if intRay.is_colliding():
@@ -350,6 +396,12 @@ func grabObject():
 		if "canDrag" in body and body.canDrag:
 			draggedItem = body
 			lastDragPosition = draggedItem.global_position
+			if "grabDistanceFar" and "grabDistanceClose" in body:
+				baseDragOffsetFar = body.grabDistanceFar
+				baseDragOffsetClose = body.grabDistanceClose
+			
+			dragOffset = baseDragOffsetFar
+			
 			if draggedItem is RigidBody3D:
 				draggedItem.lock_rotation = false
 				draggedItem.freeze = true
@@ -357,7 +409,10 @@ func grabObject():
 				draggedItem.onGrab()
 
 func releaseObject():
-	dragOffset = baseDragOffset
+	baseDragOffsetFar = 1.5
+	baseDragOffsetClose = 1.5
+	
+	dragOffset = baseDragOffsetFar
 	if draggedItem:
 		# Apply throw velocity
 		if draggedItem is RigidBody3D:

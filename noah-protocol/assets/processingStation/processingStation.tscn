@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cypwmtv8ychlm" path="res://assets/processingStation/processingStationScript.gd" id="1_dtx7r"]
 [ext_resource type="Material" uid="uid://cgjk75ltym2hg" path="res://DevAssets/Materials/PalletOne/DM_Violet.tres" id="2_7lslj"]
 [ext_resource type="Material" uid="uid://873nptvltcdk" path="res://DevAssets/Materials/OldPallet/DTPO_Mat_SoftOrange.tres" id="2_61ja3"]
+[ext_resource type="AudioStream" uid="uid://b5hsd6hau7ys7" path="res://assets/Audio/computer/kai_audio-computer-hum-440742.mp3" id="2_ah3di"]
 [ext_resource type="PackedScene" uid="uid://bh8ed2i5b7ewc" path="res://assets/interactables/button/button.tscn" id="3_7lslj"]
 [ext_resource type="Shader" uid="uid://ddxnmur0gudl" path="res://assets/TEMP/overlays/crtShader.gdshader" id="5_61ja3"]
 [ext_resource type="PackedScene" uid="uid://4ly8b4rvecio" path="res://assets/interactables/Slots/cardSlot.tscn" id="5_rsec3"]
@@ -72,6 +73,7 @@ size = Vector3(2, 0.6, 0.3)
 
 [node name="processingStation" type="Node3D" unique_id=1748344850]
 script = ExtResource("1_dtx7r")
+computerSounds = ExtResource("2_ah3di")
 
 [node name="processingSlots" type="Node3D" parent="." unique_id=362124354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
@@ -186,3 +188,6 @@ slotType = "wiping"
 
 [node name="crateProcessor" parent="." unique_id=525203236 instance=ExtResource("9_aqsll")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -0.5)
+
+[node name="compterSounds" type="AudioStreamPlayer3D" parent="." unique_id=128302415]
+max_distance = 6.0

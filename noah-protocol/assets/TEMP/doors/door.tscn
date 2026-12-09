@@ -3,8 +3,13 @@
 [ext_resource type="Script" uid="uid://c6h41qlk0yi45" path="res://assets/TEMP/doors/doorScript.gd" id="1_8oier"]
 [ext_resource type="Material" uid="uid://pvedlhfunyar" path="res://DevAssets/Materials/PalletOne/DM_White.tres" id="1_y707x"]
 [ext_resource type="PackedScene" uid="uid://civo0dh08k85d" path="res://assets/TEMP/doors/TEMPDoorLabel/doorLabel.tscn" id="2_8oier"]
+[ext_resource type="AudioStream" uid="uid://dy2ngf8df0voc" path="res://assets/Audio/door/dragon-studio-button-press-382713.mp3" id="2_xsr7b"]
+[ext_resource type="AudioStream" uid="uid://d3tswrvudykmp" path="res://assets/Audio/door/emilianodleon-select-button-ui-395763.mp3" id="3_ewcqy"]
+[ext_resource type="AudioStream" uid="uid://bbibfm48apof4" path="res://assets/Audio/door/audley_fergine-ui-button-click-5-327756.mp3" id="4_lkr4c"]
 [ext_resource type="Material" uid="uid://w20ee7gyra2k" path="res://assets/TEMP/doors/materials/doorMat.tres" id="5_2lhaq"]
 [ext_resource type="PackedScene" uid="uid://demsuyyslodlp" path="res://assets/TEMP/doors/doorSwitch.tscn" id="5_8oier"]
+[ext_resource type="AudioStream" uid="uid://vctjchryso6d" path="res://assets/Audio/door/emilianodleon-button-ui-sound-effect-395762.mp3" id="5_j8smy"]
+[ext_resource type="AudioStream" uid="uid://ru0uuv4in83q" path="res://assets/Audio/door/freesound_community-spaceship-door-opening-43604.mp3" id="6_ewcqy"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_4oasc"]
 size = Vector3(0.5, 3.1, 0.1)
@@ -119,6 +124,10 @@ shadow_mesh = SubResource("ArrayMesh_l15e5")
 
 [node name="door" type="Node3D" unique_id=1161124829]
 script = ExtResource("1_8oier")
+buttonSounds = Array[AudioStream]([ExtResource("2_xsr7b"), ExtResource("3_ewcqy")])
+doorLockedSFX = ExtResource("4_lkr4c")
+doorUnlockedSFX = ExtResource("5_j8smy")
+doorSlide = ExtResource("6_ewcqy")
 
 [node name="doorLabelA" parent="." unique_id=949887311 instance=ExtResource("2_8oier")]
 transform = Transform3D(1, 0, 0, 0, 0.98480767, -0.17364816, 0, 0.17364816, 0.98480767, 0, 2.5, 0)
@@ -203,6 +212,12 @@ shape = SubResource("ConcavePolygonShape3D_y707x")
 
 [node name="rightDoor" type="MeshInstance3D" parent="rightDoor" unique_id=1045313537]
 mesh = SubResource("ArrayMesh_8bw4y")
+
+[node name="buttonAudioPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1797547344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 1.15, 0)
+
+[node name="buttonAudioPlayer2" type="AudioStreamPlayer3D" parent="." unique_id=783764221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
 
 [connection signal="timeout" from="autoCloseTimer" to="." method="_on_timer_timeout"]
 [connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

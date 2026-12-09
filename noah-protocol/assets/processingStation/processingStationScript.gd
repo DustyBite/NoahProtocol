@@ -49,6 +49,14 @@ var checkTimer := 0.0
 var crateSlotsFull: bool = false
 var processedCrate: bool = false
 
+
+# Audio
+@onready var csAudioPlayer := $compterSounds
+
+@export_group("Sound")
+@export var computerSounds: AudioStream
+
+
 func _ready() -> void:
 	currentTxt = defaultTxt
 
@@ -56,6 +64,11 @@ func _process(delta: float) -> void:
 	screenLabel.text = currentTxt
 	
 	automation(delta)
+	
+	if processing:
+		if not csAudioPlayer.playing:
+			csAudioPlayer.stream = computerSounds
+			csAudioPlayer.play()
 
 func automation(delta):
 

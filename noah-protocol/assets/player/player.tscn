@@ -1,10 +1,30 @@
 [gd_scene format=3 uid="uid://cw5n36b3i2pbg"]
 
 [ext_resource type="Script" uid="uid://b7pt8aog87qur" path="res://assets/player/player.gd" id="1_irka0"]
+[ext_resource type="AudioStream" uid="uid://da3oh38f280dc" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Walk/Footsteps_Tile_Walk_01.wav" id="2_0eov8"]
 [ext_resource type="PackedScene" uid="uid://d0b4kwrk0go2i" path="res://assets/player/UI/pauseUi.tscn" id="2_rn675"]
 [ext_resource type="Script" uid="uid://2us806sde5ga" path="res://Globals/debugScripts/playerUiPanelScript.gd" id="3_d5dr7"]
+[ext_resource type="AudioStream" uid="uid://c7wegt1plpa2p" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Walk/Footsteps_Tile_Walk_02.wav" id="3_g7aau"]
 [ext_resource type="Shader" uid="uid://ddxnmur0gudl" path="res://assets/TEMP/overlays/crtShader.gdshader" id="3_t8m1s"]
+[ext_resource type="AudioStream" uid="uid://drrma46fdekyk" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Walk/Footsteps_Tile_Walk_03.wav" id="4_d61i2"]
 [ext_resource type="Shader" uid="uid://cgth4e6bigage" path="res://assets/TEMP/overlays/rgbSeperator.gdshader" id="4_tdhke"]
+[ext_resource type="AudioStream" uid="uid://dihos8i54mbou" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Walk/Footsteps_Tile_Walk_04.wav" id="5_yx3jh"]
+[ext_resource type="AudioStream" uid="uid://dlfsidsj7orx1" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Walk/Footsteps_Tile_Walk_05.wav" id="6_4t7cd"]
+[ext_resource type="AudioStream" uid="uid://c5obm3mb7l5k6" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Walk/Footsteps_Tile_Walk_06.wav" id="7_apuko"]
+[ext_resource type="AudioStream" uid="uid://ushmaxiih5n4" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Walk/Footsteps_Tile_Walk_07.wav" id="8_u5y8p"]
+[ext_resource type="AudioStream" uid="uid://csj6warf7c4qm" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Walk/Footsteps_Tile_Walk_08.wav" id="9_n8qm5"]
+[ext_resource type="AudioStream" uid="uid://da6as7r34mic6" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Run/Footsteps_Tile_Run_01.wav" id="10_bvphe"]
+[ext_resource type="AudioStream" uid="uid://bbw2lyrf4ube0" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Run/Footsteps_Tile_Run_02.wav" id="11_h1x7r"]
+[ext_resource type="AudioStream" uid="uid://dftsst1e2wwew" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Run/Footsteps_Tile_Run_03.wav" id="12_82wjp"]
+[ext_resource type="AudioStream" uid="uid://rjwg5rrqux6" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Run/Footsteps_Tile_Run_04.wav" id="13_v1qdb"]
+[ext_resource type="AudioStream" uid="uid://cmajivybjeoa3" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Run/Footsteps_Tile_Run_05.wav" id="14_awgyn"]
+[ext_resource type="AudioStream" uid="uid://dbp87ekxd7eda" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Run/Footsteps_Tile_Run_06.wav" id="15_vibpd"]
+[ext_resource type="AudioStream" uid="uid://y6glnm8jc5cx" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Jump/Footsteps_Tile_Jump_Land_01.wav" id="16_xhr4e"]
+[ext_resource type="AudioStream" uid="uid://dfmmvvtiybgdl" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Jump/Footsteps_Tile_Jump_Land_02.wav" id="17_bky8f"]
+[ext_resource type="AudioStream" uid="uid://bj4rvj5dxj878" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Jump/Footsteps_Tile_Jump_Land_03.wav" id="18_46pv7"]
+[ext_resource type="AudioStream" uid="uid://5yip16wm0s3k" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Jump/Footsteps_Tile_Jump_Start_01.wav" id="19_uvut3"]
+[ext_resource type="AudioStream" uid="uid://bd1tbahcj5caf" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Jump/Footsteps_Tile_Jump_Start_02.wav" id="20_eedlp"]
+[ext_resource type="AudioStream" uid="uid://bd2w2kbujdnu6" path="res://assets/Audio/Essentials_Series_NOX_SOUND/Footsteps_Essentials_NOX_SOUND/Footsteps_Tile/Footsteps_Tile_Jump/Footsteps_Tile_Jump_Start_03.wav" id="21_khrko"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_rn675"]
 radius = 0.25
@@ -56,6 +76,9 @@ collision_layer = 2
 collision_mask = 27
 script = ExtResource("1_irka0")
 throwMultiplier = 10.0
+walkSounds = Array[AudioStream]([ExtResource("2_0eov8"), ExtResource("3_g7aau"), ExtResource("4_d61i2"), ExtResource("5_yx3jh"), ExtResource("6_4t7cd"), ExtResource("7_apuko"), ExtResource("8_u5y8p"), ExtResource("9_n8qm5")])
+runSounds = Array[AudioStream]([ExtResource("10_bvphe"), ExtResource("11_h1x7r"), ExtResource("12_82wjp"), ExtResource("13_v1qdb"), ExtResource("14_awgyn"), ExtResource("15_vibpd")])
+jumpSounds = Array[AudioStream]([ExtResource("16_xhr4e"), ExtResource("17_bky8f"), ExtResource("18_46pv7"), ExtResource("19_uvut3"), ExtResource("20_eedlp"), ExtResource("21_khrko")])
 
 [node name="playerMesh" type="MeshInstance3D" parent="." unique_id=300784004]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -76,6 +99,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1)
 [node name="boxPos" type="Node3D" parent="." unique_id=374281764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.9, -0.6)
 
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=256077381]
+volume_db = 80.0
+
 [node name="head" type="Node3D" parent="." unique_id=1022591859]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
 
@@ -91,6 +117,8 @@ light_energy = 0.0
 [node name="interactionRay" type="RayCast3D" parent="head" unique_id=2132453750]
 target_position = Vector3(0, 0, 1.65)
 collision_mask = 128
+
+[node name="AudioListener3D" type="AudioListener3D" parent="head" unique_id=1301296781]
 
 [node name="crouchRC" type="RayCast3D" parent="." unique_id=172401335]
 target_position = Vector3(0, 1.6, 0)

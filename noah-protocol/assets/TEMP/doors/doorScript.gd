@@ -34,6 +34,17 @@ var doorBlocked: bool = false
 
 var locked: bool = false
 
+#sounds
+
+@onready var buttonAudioPlayer := $buttonAudioPlayer
+@onready var buttonAudioPlayer2 := $buttonAudioPlayer2
+
+@export_group("Sound")
+@export var buttonSounds: Array[AudioStream] = []
+@export var doorLockedSFX :AudioStream
+@export var doorUnlockedSFX : AudioStream
+@export var doorSlide : AudioStream
+
 func _ready() -> void:
 	doorLabelA.LabelItem.text = labelA
 	doorLabelB.LabelItem.text = labelB
@@ -49,11 +60,22 @@ func _process(_delta: float) -> void:
 
 func lock():
 	if unlockable:
+		buttonAudioPlayer.stream = doorUnlockedSFX
+		buttonAudioPlayer.play()
 		locked = !locked
 
 func openClose():
 	if locked:
+		buttonAudioPlayer.stream = doorLockedSFX
+		buttonAudioPlayer.play()
 		return
+	
+	buttonAudioPlayer.stream = doorUnlockedSFX
+	buttonAudioPlayer.play()
+	
+	
+	buttonAudioPlayer2.stream = doorSlide
+	buttonAudioPlayer2.play()
 	
 	if doorOpen and !doorBlocked:
 		targetPos = closePos

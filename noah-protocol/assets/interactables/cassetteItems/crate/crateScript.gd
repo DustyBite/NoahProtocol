@@ -26,6 +26,13 @@ var cardData: Array = []
 
 var interacting: bool = false
 
+
+# Audio
+@onready var audioPlayer := $audioPlayer
+
+@export_group("Sound")
+@export var openSound: Array[AudioStream] = []
+
 func _ready() -> void:
 	super._ready()
 
@@ -130,6 +137,8 @@ func openLid():
 	lidOpen = true
 	lidTargetRot = lidOpenRot
 	
+	lidSound()
+	
 	for cardSlot in cassettesSlots:
 		cardSlot.InteractOn()
 	
@@ -150,6 +159,8 @@ func closeLid():
 	lidOpen = false
 	lidTargetRot = lidCloseRot
 	
+	lidSound()
+	
 	for cardSlot in cassettesSlots:
 		cardSlot.InteractOff()
 	
@@ -161,3 +172,9 @@ func closeLid():
 	deloadCassettes()
 	
 	interacting = false
+
+func lidSound():
+	#if not audioPlayer.playing:
+	var sound = randi_range(0, openSound.size()-1)
+	audioPlayer.stream = openSound[sound]
+	audioPlayer.play()

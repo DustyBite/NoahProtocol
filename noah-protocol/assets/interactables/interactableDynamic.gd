@@ -17,6 +17,9 @@ class_name InteractableDynamic
 @export var interactText: String = ""
 @export var interactButton: String = ""
 
+@export var grabDistanceFar: float = 1.5
+@export var grabDistanceClose: float = 0.5
+
 # Onready vars
 
 # Basic Vars

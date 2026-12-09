@@ -20,12 +20,25 @@ var blinkFlip: bool = true
 var blinkTimer: float = 0.0
 var blinkInterval: float = 0.5  # seconds per blink
 
+# Audio
+@onready var csAudioPlayer := $computerSounds
+@onready var tsAudioPlayer := $typingSounds
+
+@export_group("Sound")
+@export var keyTyping: Array[AudioStream] = []
+@export var computerSounds: AudioStream
+
+
 func _ready() -> void:
 	super._ready()
 	
 	blinkTimer = randf() * blinkInterval
 
 func _process(delta: float) -> void:
+	if not csAudioPlayer.playing:
+		csAudioPlayer.stream = computerSounds
+		csAudioPlayer.play()
+	
 	if Globals.hasUnreadEmail():
 		blinkTimer += delta
 		if blinkTimer >= blinkInterval:
@@ -34,6 +47,10 @@ func _process(delta: float) -> void:
 	else:
 		blinkFlip = false
 		blinkIndicLight()
+
+func typeSound():
+	csAudioPlayer.stream = keyTyping
+	csAudioPlayer.play()
 
 func blinkIndicLight():
 	blinkFlip = !blinkFlip

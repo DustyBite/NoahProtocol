@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://djghw0tkmx7yg" path="res://assets/TEMP/mainTerminal/mainTerminalScript.gd" id="1_120gq"]
 [ext_resource type="PackedScene" uid="uid://dktlowpmjjmnr" path="res://assets/TEMP/mainTerminal/mainTerminalScreen.tscn" id="1_keuar"]
 [ext_resource type="Shader" uid="uid://ddxnmur0gudl" path="res://assets/TEMP/overlays/crtShader.gdshader" id="2_h6sfg"]
+[ext_resource type="AudioStream" uid="uid://bdfxenin0mewc" path="res://assets/Audio/computer/freesound_community-mech-keyboard-02-102918.mp3" id="2_l15dx"]
+[ext_resource type="AudioStream" uid="uid://cfq2tp65wxolg" path="res://assets/Audio/computer/freesound_community-computer-hum-78343.mp3" id="3_78ch1"]
 [ext_resource type="Shader" uid="uid://cgth4e6bigage" path="res://assets/TEMP/overlays/rgbSeperator.gdshader" id="3_120gq"]
 [ext_resource type="Material" uid="uid://dvq7mupsaaku2" path="res://DevAssets/Materials/PalletOne/DM_Grey.tres" id="6_vtjgt"]
 
@@ -676,6 +678,8 @@ size = Vector3(0.685, 0.5, 0.385)
 
 [node name="MainTerminal" type="Node3D" unique_id=105346542]
 script = ExtResource("1_120gq")
+keyTyping = Array[AudioStream]([ExtResource("2_l15dx")])
+computerSounds = ExtResource("3_78ch1")
 interactText = "ENTER TERMINAL"
 interactButton = "[ E ]"
 
@@ -832,3 +836,9 @@ collision_mask = 128
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=1198971653]
 transform = Transform3D(0.93730694, 0, 0.348505, 0, 1, 0, -0.348505, 0, 0.93730694, -0.5595521, 1.4300001, -0.22709003)
 shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="computerSounds" type="AudioStreamPlayer3D" parent="." unique_id=446689479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4665858, 1.453457, -0.08977544)
+max_distance = 4.0
+
+[node name="typingSounds" type="AudioStreamPlayer3D" parent="." unique_id=498504677]

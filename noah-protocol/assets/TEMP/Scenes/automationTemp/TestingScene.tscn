@@ -475,7 +475,6 @@ devOverride = 10.0
 transform = Transform3D(-0.9851906, 0, -0.17146294, 0, 1, 0, 0.17146294, 0, -0.9851906, -5.63685, 0, -5.12049)
 worldRoot = NodePath("../..")
 devMode = true
-baseDragOffset = 1.0
 
 [node name="crateBot" parent="room" unique_id=702302899 node_paths=PackedStringArray("pathManager", "chargerObj") instance=ExtResource("7_i5d07")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -6.25)
