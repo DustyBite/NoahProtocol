@@ -42,21 +42,19 @@ offset_bottom = 615.0
 text = "MAIN MENU"
 
 [node name="SAVE" type="Button" parent="Panel" unique_id=1842125378]
-visible = false
 layout_mode = 0
-offset_left = 802.0
-offset_top = 259.0
-offset_right = 1139.0
-offset_bottom = 408.0
+offset_left = 1005.0
+offset_top = 388.0
+offset_right = 1342.0
+offset_bottom = 537.0
 text = "SAVE"
 
 [node name="LOAD" type="Button" parent="Panel" unique_id=1136300773]
-visible = false
 layout_mode = 0
-offset_left = 783.0
-offset_top = 460.0
-offset_right = 1120.0
-offset_bottom = 609.0
+offset_left = 1008.0
+offset_top = 597.0
+offset_right = 1345.0
+offset_bottom = 746.0
 text = "LOAD"
 
 [node name="QUITGAME" type="Button" parent="Panel" unique_id=306728647]

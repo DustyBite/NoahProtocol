@@ -291,7 +291,8 @@ func playSound():
 				audioPlayer.stream = runSounds[sound]
 				audioPlayer.play()
 		"jump":
-			print("jumping")
+			pass
+			#print("jumping")
 
 func sanityCheck():
 	var sanityNorm = clampf(sanity / 100.0, 0.0, 1.0)

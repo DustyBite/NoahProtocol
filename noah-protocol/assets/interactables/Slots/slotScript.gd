@@ -46,6 +46,10 @@ func slotItem(body) -> void:
 	if bodyParent != null:
 		bodyParent.remove_child(body)
 	add_child(body)
+	
+	if body.has_method("slotSound"):
+		body.slotSound(true)
+	
 	body.place()
 	body.global_position = marker.global_position
 	body.global_rotation = marker.global_rotation
@@ -61,6 +65,10 @@ func clearSlot() -> void:
 		get_tree().current_scene.add_child(slottedItem)
 		if hasOffset:
 			savedPosition += removeOffset
+		
+		
+		if slottedItem.has_method("slotSound"):
+			slottedItem.slotSound(false)
 		
 		slottedItem.global_position = savedPosition
 		slottedItem.global_rotation = savedRotation

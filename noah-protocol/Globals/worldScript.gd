@@ -202,11 +202,17 @@ func saveObjectData(objArray, objType):
 			"rotation": [obj.global_rotation.x, obj.global_rotation.y, obj.global_rotation.z],
 		}
 
-		if objType == "cassette":
+		if obj.is_in_group("cassette"):
+			#print("cassette Save")
 			entry["status"] = obj.status
-		elif objType == "crate":
+			entry["caseColor"] = [obj.caseColor[0], obj.caseColor[1], obj.caseColor[2]]
+			entry["handleColor"] = [obj.handleColor[0], obj.handleColor[1], obj.handleColor[2]]
+		
+		if obj.is_in_group("crate"):
+			#print("crateSave")
 			entry["cardDataArray"] = obj.get_save_data()
-		elif objType == "drink" or objType == "food" :
+		
+		if objType == "drink" or objType == "food" :
 			entry["full"] = obj.full
 
 		data.append(entry)
@@ -224,20 +230,32 @@ func spawnFromData(v, objScene, objArray, objType):
 
 	for entity in v:
 		var obj = objScene.instantiate()
-
-		if objType == "crate":
-			obj.apply_save_data(entity.get("cardDataArray", []))
-
+		
+		
 		add_child(obj)
-
+		
 		var pos = entity["position"]
 		var rot = entity["rotation"]
 		obj.global_position = Vector3(pos[0], pos[1], pos[2])
 		obj.global_rotation = Vector3(rot[0], rot[1], rot[2])
-
-		if objType == "cassette":
+		
+		if obj.is_in_group("cassette"):
+			#print("cassetteLoad")
 			obj.status = entity.get("status", null)
-		elif objType == "drink" or objType == "food" :
+			var col = entity["caseColor"]
+			obj.caseColor = Color(col[0], col[1], col[2])
+			col = entity["handleColor"]
+			obj.handleColor = Color(col[0], col[1], col[2])
+			
+			obj.applyCardVisuals()
+		
+		if obj.is_in_group("crate"):
+			#print("crateLoad")
+			var cards = entity.get("cardDataArray", [])
+			#print(cards)
+			obj.apply_save_data(cards)
+		
+		if objType == "drink" or objType == "food" :
 			obj.full = entity.get("full", null)
 
 		objArray.append(obj)

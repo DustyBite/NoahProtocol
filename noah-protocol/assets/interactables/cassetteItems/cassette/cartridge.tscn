@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://qqqdeyf6nbs8" path="res://assets/interactables/cassetteItems/cassette/cartridgeScript.gd" id="1_q0eip"]
 [ext_resource type="Shader" uid="uid://d0n12ue8wjkl2" path="res://assets/interactables/outlineShader.gdshader" id="2_fjt8e"]
+[ext_resource type="AudioStream" uid="uid://bc27rlqsue2wj" path="res://assets/Audio/cassettes/dropCard.mp3" id="2_xass4"]
 [ext_resource type="Shader" uid="uid://djav1egd1s0oc" path="res://assets/interactables/cassetteItems/cassette/cardMaterial/customCardShader.gdshader" id="3_q0eip"]
+[ext_resource type="AudioStream" uid="uid://rkjmm12nes2m" path="res://assets/Audio/cassettes/insert_removeCard.mp3" id="3_wedrd"]
 [ext_resource type="Texture2D" uid="uid://dnsbcsws4abvr" path="res://assets/interactables/cassetteItems/cassette/cardMaterial/cardTextures/psuCaseIsolator.png" id="4_fjt8e"]
 [ext_resource type="Texture2D" uid="uid://bvvoqenrdynnf" path="res://assets/interactables/cassetteItems/cassette/cardMaterial/cardTextures/psuAlphaTex.png" id="4_xvv1q"]
 [ext_resource type="Texture2D" uid="uid://b0cel842456m7" path="res://assets/interactables/cassetteItems/cassette/cardMaterial/cardTextures/psuHandleIsolator.png" id="5_vi6oi"]
@@ -75,6 +77,8 @@ shadow_mesh = SubResource("ArrayMesh_o47kp")
 collision_layer = 195
 collision_mask = 3
 script = ExtResource("1_q0eip")
+dropSound = ExtResource("2_xass4")
+insertRemoveSound = ExtResource("3_wedrd")
 hoverMeshArray = [NodePath("cardMesh")]
 type = "card"
 grabDistanceFar = 1.0
@@ -85,3 +89,6 @@ shape = SubResource("BoxShape3D_60eil")
 
 [node name="cardMesh" type="MeshInstance3D" parent="." unique_id=347436653]
 mesh = SubResource("ArrayMesh_jeihv")
+
+[node name="audioPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1985593940]
+max_distance = 2.0

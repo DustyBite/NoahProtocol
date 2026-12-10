@@ -25,6 +25,7 @@ class_name InteractableDynamic
 # Basic Vars
 
 var placed: bool = false
+var dragged: bool = false
 
 var fixRot: = false
 var alignRot: = false
@@ -83,13 +84,14 @@ func unplace() -> void:
 
 func onGrab() -> void:
 	set_collision_layer_value(2, false)
+	dragged = true
 	if slot != null:
 		slot.clearSlot()
 		slot = null
 
-
 func onRelease() -> void:
 	set_collision_layer_value(2, true)
+	dragged = false
 	
 	if slot != null:
 		slot.slotItem(self)

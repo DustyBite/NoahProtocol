@@ -42,7 +42,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 
 [node name="slot2" parent="processedSlots" unique_id=1712193150 instance=ExtResource("4_2xp5v")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1, -0.2)
-interactable = true
 
 [node name="unprocessedSlots" type="Node3D" parent="." unique_id=588202687]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, -0.15, 0.25, 0)
@@ -52,7 +51,6 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0
 
 [node name="slot2" parent="unprocessedSlots" unique_id=2083990643 instance=ExtResource("4_2xp5v")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 1, -0.2)
-interactable = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1820888424]
 

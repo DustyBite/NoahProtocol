@@ -26,6 +26,17 @@ var blinkInterval: float = 0.5  # seconds per blink
 var processProgress: float = 0
 var wipeProgress: float = 0
 
+var lastVelocity: Vector3
+var collisionThreshold: float = 1.5
+var colCheckCooldown: bool = false
+
+# Audio
+@onready var audioPlayer := $audioPlayer
+
+@export_group("Sound")
+@export var dropSound: AudioStream
+@export var insertRemoveSound: AudioStream
+
 func _ready() -> void:
 	super._ready()
 	cardAge = getRandomAge()
@@ -41,6 +52,35 @@ func _process(delta: float) -> void:
 		blinkIndicLight()
 	
 	updateStatus()
+
+func _physics_process(_delta: float) -> void:
+	if !dragged:
+		checkCollision()
+
+func checkCollision():
+	var velocityDifference = (lastVelocity - linear_velocity).length()
+	if velocityDifference > collisionThreshold and !colCheckCooldown:
+		colCheckCooldown = true
+		audioPlayer.stream = dropSound
+		audioPlayer.play(1.25)
+		await get_tree().create_timer(0.75).timeout
+		audioPlayer.stop()
+		
+		colCheckCooldown = false
+	
+	lastVelocity = linear_velocity
+
+func slotSound(inserted):
+	audioPlayer.stream = insertRemoveSound
+	
+	if inserted:
+		audioPlayer.play(1.75)
+		await get_tree().create_timer(0.65).timeout
+		audioPlayer.stop()
+	else:
+		audioPlayer.play(7.0)
+		await get_tree().create_timer(1.0).timeout
+		audioPlayer.stop()
 
 func getRandomAge():
 	var roll = randf()

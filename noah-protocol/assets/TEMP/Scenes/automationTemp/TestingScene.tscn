@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" uid="uid://c16j83dp2ptx0" path="res://assets/TEMP/ducks/duck.tscn" id="26_6xcxq"]
 [ext_resource type="PackedScene" uid="uid://cwh57qv5n7ohj" path="res://assets/mainMonitor/mediumMonitor/mediumMonitor.tscn" id="28_wpvjb"]
 [ext_resource type="PackedScene" uid="uid://b2tqmx5p44vs2" path="res://assets/TEMP/terminals/deliveryTerminal/deliveryTerminal.tscn" id="29_wpvjb"]
+[ext_resource type="PackedScene" uid="uid://bnr2yuqkqlt18" path="res://assets/interactables/cassetteItems/crate/cartridgeCrate.tscn" id="30_65675"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aahcg"]
 size = Vector3(25, 0.1, 15)
@@ -605,6 +606,7 @@ neighbors = [NodePath("../MarkerS4")]
 
 [node name="Container" parent="room" unique_id=731819989 instance=ExtResource("13_nipd7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 0, 8.742278e-08)
+deliveryContainer = true
 
 [node name="containerA3D" type="Area3D" parent="room/Container" unique_id=1496613623]
 collision_layer = 0
@@ -763,3 +765,6 @@ environment = SubResource("Environment_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.026, 2.5, 0)
 size = Vector3(35, 10, 20)
 data = SubResource("VoxelGIData_gvphb")
+
+[node name="cartridgeCrate" parent="." unique_id=1567765031 instance=ExtResource("30_65675")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20413733, 0.30000007, -0.49317527)
