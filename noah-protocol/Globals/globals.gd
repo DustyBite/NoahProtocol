@@ -14,7 +14,7 @@ var type2Consumables: bool = false
 
 var avalibleEmail: int = 0
 
-var unlockArray = [0,0,0,0,0,0,0,0,0,0]
+var unlockArray = [0,0,0,0,0,0,0,0,1,1]
 
 var hoverColor: Color = Color(1,1,1,1)
 

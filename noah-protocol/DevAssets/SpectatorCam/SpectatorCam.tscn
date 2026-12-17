@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bhxtnfkd70518"]
+
+[ext_resource type="Script" uid="uid://bfb3aohfmcjxk" path="res://DevAssets/SpectatorCam/specCamScript.gd" id="1_xta3t"]
+[ext_resource type="PackedScene" uid="uid://dbcutms64howc" path="res://assets/interactables/consumables/eDrink.tscn" id="2_voy04"]
+[ext_resource type="PackedScene" uid="uid://bni75vkdf1c86" path="res://assets/interactables/consumables/packFood.tscn" id="3_yndq6"]
+[ext_resource type="PackedScene" uid="uid://bnr2yuqkqlt18" path="res://assets/interactables/cassetteItems/crate/cartridgeCrate.tscn" id="4_72ii8"]
+[ext_resource type="PackedScene" uid="uid://chou1w36bc2i7" path="res://assets/interactables/cassetteItems/cassette/cartridge.tscn" id="5_r777k"]
+
+[node name="Camera3D" type="Camera3D" unique_id=1768449188]
+visible = false
+script = ExtResource("1_xta3t")
+speed = 5.0
+can = ExtResource("2_voy04")
+food = ExtResource("3_yndq6")
+crate = ExtResource("4_72ii8")
+card = ExtResource("5_r777k")
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=1187277761]

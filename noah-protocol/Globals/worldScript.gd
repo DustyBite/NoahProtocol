@@ -45,7 +45,7 @@ var duckCheck = true
 var newStart: bool = true
 
 func _ready():
-	player.worldRoot = self
+	#player.worldRoot = self
 	
 	Globals.devMode = devMode
 	

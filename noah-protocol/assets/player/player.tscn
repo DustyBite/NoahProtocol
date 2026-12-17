@@ -127,6 +127,7 @@ target_position = Vector3(0, 1.6, 0)
 target_position = Vector3(0, 2, 0)
 
 [node name="playerUi" type="Control" parent="." unique_id=989971230]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
