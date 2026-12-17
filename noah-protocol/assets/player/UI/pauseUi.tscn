@@ -42,6 +42,7 @@ offset_bottom = 615.0
 text = "MAIN MENU"
 
 [node name="SAVE" type="Button" parent="Panel" unique_id=1842125378]
+visible = false
 layout_mode = 0
 offset_left = 1005.0
 offset_top = 388.0
@@ -50,6 +51,7 @@ offset_bottom = 537.0
 text = "SAVE"
 
 [node name="LOAD" type="Button" parent="Panel" unique_id=1136300773]
+visible = false
 layout_mode = 0
 offset_left = 1008.0
 offset_top = 597.0

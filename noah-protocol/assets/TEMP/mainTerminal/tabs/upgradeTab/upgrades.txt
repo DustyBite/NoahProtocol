@@ -145,9 +145,17 @@ flag: type2Consumables
 Unlocks the ability to purchase tier 2 food and drinks, which gives better refil
 ===
 id: arcade_1
-name: ARCADE ACCESS
+name: BREAKOUT ARCADE ACCESS
 cost: 250
 max: 1
-effect: arcade
+effect: arcade_1
 ---
 Unlocks BREAKOUT
+===
+id: arcade_2
+name: ASTEROIDS ARCADE ACCESS
+cost: 250
+max: 1
+effect: arcade_2
+---
+Unlocks ASTEROIDS

@@ -71,6 +71,11 @@ func _process(_delta: float) -> void:
 	else:
 		$room/breakoutMachine.global_position.y = -10
 	
+	if Globals.unlockArray[9] == 1:
+		$room/asteroidsMachine.global_position.y = 0.0
+	else:
+		$room/asteroidsMachine.global_position.y = -10
+	
 	if duckCheck:
 		checkDucks()
 

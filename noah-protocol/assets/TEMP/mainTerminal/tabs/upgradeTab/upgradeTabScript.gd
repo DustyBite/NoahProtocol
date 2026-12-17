@@ -59,8 +59,10 @@ func applyEffect(u: Dictionary) -> void:
 			mainTerminal.spawnUpgrade(upgradeCard, String(u.type), String(u.value))
 		"flag":
 			Globals.set(u.flag, true)
-		"arcade":
+		"arcade_1":
 			Globals.unlockArray[8] = 1
+		"arcade_2":
+			Globals.unlockArray[9] = 1
 		"none":
 			pass
 		_:

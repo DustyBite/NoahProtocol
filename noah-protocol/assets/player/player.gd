@@ -85,7 +85,7 @@ var sanity: float = 100.0
 var sanityMod: float = 0.0
 var inGame: bool = false
 
-var drainRate: float = 0.25
+var drainRate: float = 0.15
 
 var dragOffset: float
 

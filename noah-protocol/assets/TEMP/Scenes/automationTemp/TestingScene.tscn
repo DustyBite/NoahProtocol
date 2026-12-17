@@ -27,9 +27,10 @@
 [ext_resource type="PackedScene" uid="uid://yibrb3daljc5" path="res://assets/TEMP/ArcadeMachines/Games/Breakout/Scenes/board.tscn" id="24_pm0y7"]
 [ext_resource type="PackedScene" uid="uid://ddn2vmru6xuh8" path="res://assets/TEMP/ArcadeMachines/Games/Snake/Scenes/board.tscn" id="25_egknf"]
 [ext_resource type="PackedScene" uid="uid://c16j83dp2ptx0" path="res://assets/TEMP/ducks/duck.tscn" id="26_6xcxq"]
+[ext_resource type="PackedScene" uid="uid://mlb343r8djd3" path="res://assets/TEMP/ArcadeMachines/Games/Asteroids/Scenes/board.tscn" id="26_65675"]
 [ext_resource type="PackedScene" uid="uid://cwh57qv5n7ohj" path="res://assets/mainMonitor/mediumMonitor/mediumMonitor.tscn" id="28_wpvjb"]
 [ext_resource type="PackedScene" uid="uid://b2tqmx5p44vs2" path="res://assets/TEMP/terminals/deliveryTerminal/deliveryTerminal.tscn" id="29_wpvjb"]
-[ext_resource type="PackedScene" uid="uid://bnr2yuqkqlt18" path="res://assets/interactables/cassetteItems/crate/cartridgeCrate.tscn" id="30_65675"]
+[ext_resource type="PackedScene" uid="uid://8no6812eugbi" path="res://assets/TEMP/ArcadeMachines/arcadeMachine4x3.tscn" id="30_7q6jk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aahcg"]
 size = Vector3(25, 0.1, 15)
@@ -132,7 +133,6 @@ _data = {
 
 [node name="root" type="Node3D" unique_id=503166850]
 script = ExtResource("1_l1e8k")
-devMode = true
 pointOverride = 100000.0
 
 [node name="room" type="Node3D" parent="." unique_id=1319655574]
@@ -466,16 +466,13 @@ area_attenuation = 2.0
 
 [node name="processingStation" parent="room" unique_id=1748344850 instance=ExtResource("4_501v3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.45, 0, -2)
-devOverride = 10.0
 
 [node name="processingStation2" parent="room" unique_id=1233855105 instance=ExtResource("4_501v3")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -5.45, 0, 2)
-devOverride = 10.0
 
 [node name="player" parent="room" unique_id=1774373292 node_paths=PackedStringArray("worldRoot") instance=ExtResource("3_br6vu")]
 transform = Transform3D(-0.9851906, 0, -0.17146294, 0, 1, 0, 0.17146294, 0, -0.9851906, -5.63685, 0, -5.12049)
 worldRoot = NodePath("../..")
-devMode = true
 
 [node name="crateBot" parent="room" unique_id=702302899 node_paths=PackedStringArray("pathManager", "chargerObj") instance=ExtResource("7_i5d07")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -6.25)
@@ -606,7 +603,6 @@ neighbors = [NodePath("../MarkerS4")]
 
 [node name="Container" parent="room" unique_id=731819989 instance=ExtResource("13_nipd7")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11, 0, 8.742278e-08)
-deliveryContainer = true
 
 [node name="containerA3D" type="Area3D" parent="room/Container" unique_id=1496613623]
 collision_layer = 0
@@ -720,6 +716,11 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5
 gameLabel = "BREAKOUT"
 gameScene = ExtResource("24_pm0y7")
 
+[node name="asteroidsMachine" parent="room" unique_id=2094672837 instance=ExtResource("30_7q6jk")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5805554, 0.05000007, -3.489551)
+gameLabel = "ASTEROIDS"
+gameScene = ExtResource("26_65675")
+
 [node name="snekMachine" parent="room" unique_id=1293901071 instance=ExtResource("23_k7r6m")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -7.5574684, 0, -5.554755)
 gameLabel = "SNEK"
@@ -765,6 +766,3 @@ environment = SubResource("Environment_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.026, 2.5, 0)
 size = Vector3(35, 10, 20)
 data = SubResource("VoxelGIData_gvphb")
-
-[node name="cartridgeCrate" parent="." unique_id=1567765031 instance=ExtResource("30_65675")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20413733, 0.30000007, -0.49317527)

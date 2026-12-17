@@ -162,7 +162,7 @@ material = SubResource("ShaderMaterial_qso4w")
 mesh = SubResource("QuadMesh_s5cga")
 
 [node name="gameSubviewport" type="SubViewport" parent="." unique_id=1056547631]
-size = Vector2i(600, 800)
+size = Vector2i(800, 600)
 
 [node name="screenEffects" type="Node2D" parent="gameSubviewport" unique_id=690809211]
 

@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dnebx6bd837l" path="res://Asteroids/Sprites/Large_Asteroid.png" id="2_xlwp2"]
 
 [node name="LargeAsteroid" type="StaticBody2D" unique_id=36152933]
+scale = Vector2(2, 2)
 script = ExtResource("1_w3tlk")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1079639128]

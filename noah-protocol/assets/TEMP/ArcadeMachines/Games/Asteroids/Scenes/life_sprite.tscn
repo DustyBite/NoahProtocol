@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ce00vqgvstcuv"]
+
+[ext_resource type="Texture2D" uid="uid://buqyebl33lnuc" path="res://Asteroids/Sprites/Ship.png" id="1_qhdb7"]
+
+[node name="LifeSprite" type="Sprite2D" unique_id=1164255657]
+z_index = 3
+texture = ExtResource("1_qhdb7")

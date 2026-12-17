@@ -47,4 +47,7 @@ func split():
 	board.spawn_small_asteroids(position)
 	board.update_score(score)
 	await get_tree().create_timer(0.1).timeout
+	despawn()
+
+func despawn():
 	self.queue_free()

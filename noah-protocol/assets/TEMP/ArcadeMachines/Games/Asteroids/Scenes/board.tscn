@@ -3,28 +3,34 @@
 [ext_resource type="Script" uid="uid://gwhh3odhou1d" path="res://assets/TEMP/ArcadeMachines/Games/Asteroids/Scripts/board.gd" id="1_g8v5v"]
 [ext_resource type="PackedScene" uid="uid://veaka5fydjot" path="res://assets/TEMP/ArcadeMachines/Games/Asteroids/Scenes/ship.tscn" id="2_f1f32"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_qqule"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i8vjm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_l4xel"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_c1m1i"]
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_x3mga"]
+font_size = 24
+
 [node name="Board" type="Control" unique_id=417717903]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 800.0
 offset_bottom = 600.0
 script = ExtResource("1_g8v5v")
-spawn_radius = 200
-asteroid_speed_range = Vector2(10, 15)
-missile_base_speed = 50.0
+max_pos = Vector2(768, 588)
+min_pos = Vector2(32, 48)
+height = 500
+spawn_radius = 450
+target_radius = 100.0
+asteroid_speed_range = Vector2(20, 30)
+missile_base_speed = 175.0
 
-[node name="Screen" type="Control" parent="." unique_id=71222673]
-anchors_preset = 0
-offset_right = 800.0
-offset_bottom = 600.0
-
-[node name="Border" type="ColorRect" parent="Screen" unique_id=1346001648]
-layout_mode = 0
-offset_right = 800.0
-offset_bottom = 600.0
-color = Color(0.53333336, 0.53333336, 0.53333336, 1)
-
-[node name="Background" type="ColorRect" parent="Screen" unique_id=1420792182]
+[node name="Background" type="ColorRect" parent="." unique_id=1420792182]
 layout_mode = 0
 offset_left = 32.0
 offset_top = 32.0
@@ -35,10 +41,150 @@ color = Color(0, 0, 0, 1)
 [node name="Ship" parent="." unique_id=965651394 node_paths=PackedStringArray("board") instance=ExtResource("2_f1f32")]
 shot_cooldown = 0.2
 acceleration = 100.0
-rotation_speed = 60.0
+rotation_speed = 90.0
 max_speed = 150.0
 board = NodePath("..")
 
-[node name="Asteroids" type="Node2D" parent="." unique_id=2056305123]
+[node name="LargeAsteroids" type="Node2D" parent="." unique_id=2056305123]
+
+[node name="SmallAsteroids" type="Node2D" parent="." unique_id=432527192]
 
 [node name="Bullets" type="Node2D" parent="." unique_id=1588744101]
+
+[node name="Border" type="Control" parent="." unique_id=71222673]
+z_index = 2
+anchors_preset = 0
+offset_right = 800.0
+offset_bottom = 600.0
+
+[node name="BorderBottom" type="ColorRect" parent="Border" unique_id=1346001648]
+layout_mode = 0
+offset_top = 568.0
+offset_right = 800.0
+offset_bottom = 600.0
+color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+
+[node name="BorderLeft" type="ColorRect" parent="Border" unique_id=1005467269]
+layout_mode = 0
+offset_right = 32.0
+offset_bottom = 600.0
+color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+
+[node name="BorderTop" type="ColorRect" parent="Border" unique_id=751455070]
+layout_mode = 0
+offset_right = 800.0
+offset_bottom = 32.0
+color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+
+[node name="BorderRight" type="ColorRect" parent="Border" unique_id=1038115292]
+layout_mode = 0
+offset_left = 768.0
+offset_right = 800.0
+offset_bottom = 600.0
+color = Color(0.53333336, 0.53333336, 0.53333336, 1)
+
+[node name="HUD" type="Control" parent="." unique_id=1121991138]
+z_index = 2
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 768.0
+offset_bottom = 568.0
+
+[node name="TopHUDDivider" type="ColorRect" parent="HUD" unique_id=1239988863]
+layout_mode = 0
+offset_right = 736.0
+offset_bottom = 32.0
+
+[node name="TopHUDDisplay" type="ColorRect" parent="HUD" unique_id=571916463]
+layout_mode = 0
+offset_right = 736.0
+offset_bottom = 28.0
+color = Color(0, 0, 0, 1)
+
+[node name="BottomHUDDivider" type="ColorRect" parent="HUD" unique_id=215397599]
+layout_mode = 0
+offset_top = 500.0
+offset_right = 736.0
+offset_bottom = 536.0
+
+[node name="BottomHUDDisplay" type="ColorRect" parent="HUD" unique_id=400020351]
+layout_mode = 0
+offset_top = 504.0
+offset_right = 736.0
+offset_bottom = 536.0
+color = Color(0, 0, 0, 1)
+
+[node name="CurrentScore" type="Label" parent="HUD" unique_id=1209299679]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 110.0
+offset_bottom = 24.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_qqule")
+vertical_alignment = 1
+
+[node name="BestScore" type="Label" parent="HUD" unique_id=455489878]
+layout_mode = 0
+offset_left = 572.0
+offset_top = 8.0
+offset_right = 728.0
+offset_bottom = 24.0
+text = "Best: 000000"
+label_settings = SubResource("LabelSettings_i8vjm")
+vertical_alignment = 1
+
+[node name="LifeTracker" type="Node2D" parent="HUD" unique_id=1111461862]
+position = Vector2(16, 520)
+
+[node name="GameOverScreen" type="Control" parent="." unique_id=595511139]
+visible = false
+z_index = 3
+anchors_preset = 0
+offset_left = 32.0
+offset_top = 60.0
+offset_right = 768.0
+offset_bottom = 568.0
+
+[node name="ColorRect" type="ColorRect" parent="GameOverScreen" unique_id=1779455165]
+layout_mode = 0
+offset_right = 736.0
+offset_bottom = 508.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="GameOverText" type="Label" parent="GameOverScreen" unique_id=1541166467]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 32.0
+offset_right = 467.0
+offset_bottom = 131.0
+text = "Game
+Over!"
+label_settings = SubResource("LabelSettings_l4xel")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayAgainText" type="Label" parent="GameOverScreen" unique_id=202849492]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 164.0
+offset_right = 488.0
+offset_bottom = 215.0
+text = "Press E
+to play again"
+label_settings = SubResource("LabelSettings_c1m1i")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuitGameText" type="Label" parent="GameOverScreen" unique_id=1597532962]
+layout_mode = 0
+offset_left = 254.0
+offset_top = 260.0
+offset_right = 482.0
+offset_bottom = 311.0
+text = "Press Esc
+to quit game"
+label_settings = SubResource("LabelSettings_x3mga")
+horizontal_alignment = 1
+vertical_alignment = 1

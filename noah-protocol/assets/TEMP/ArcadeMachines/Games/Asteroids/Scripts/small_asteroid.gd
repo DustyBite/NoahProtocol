@@ -25,4 +25,7 @@ func loop_check():
 
 func destroy():
 	board.update_score(score)
+	despawn()
+
+func despawn():
 	self.queue_free()

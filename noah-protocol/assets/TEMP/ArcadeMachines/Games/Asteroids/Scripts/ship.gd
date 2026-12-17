@@ -42,6 +42,8 @@ func _physics_process(delta: float) -> void:
 	acceleration_direction += Input.get_axis("navUp", "navDown")
 	acceleration_direction = -1 * clampf(acceleration_direction, -1, 1)
 	current_speed += acceleration_direction * acceleration * delta
+	if acceleration_direction == 0:
+		current_speed -= acceleration * delta
 	current_speed = clampf(current_speed, 0, max_speed)
 	position += Vector2.UP.rotated(direction) * current_speed * delta
 	loop_check()
@@ -61,13 +63,17 @@ func _input(event: InputEvent) -> void:
 		shoot()
 
 func shoot():
+	if board.dead:
+		return
 	can_shoot = false
 	time_since_shot = 0.0
 	board.spawn_missile()
 
 func crash():
 	board.game_active = false
+	board.respawn_player()
 
 func _on_body_entered(body: Node2D) -> void:
 	if body is AsteroidLarge or body is AsteroidSmall:
+		body.despawn()
 		crash()
